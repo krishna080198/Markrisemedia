@@ -1,0 +1,146 @@
+[
+  {
+    "id": "sample-1",
+    "title": "Local Signal Ad Funnel",
+    "slug": "sample-local-signal-ad-funnel",
+    "category": "Ad Campaign",
+    "client": "Sample project",
+    "shortDescription": "Sample project showcasing a hyper-local Meta and Google lead generation creative structure built for enquiry volume.",
+    "fullDescription": "This is a clearly marked sample project demonstrating how Markrise Media presents performance ad campaigns inside the portfolio. Replace this entry in /admin with your live campaign visuals, client context, and verified enquiry figures.",
+    "coverImage": "/projects/sample-ad-signal.png",
+    "gallery": [
+      "/projects/sample-ad-signal.png",
+      "/projects/sample-ad-monolith.png"
+    ],
+    "videoUrl": "",
+    "results": [
+      { "label": "Status", "value": "Sample project" },
+      { "label": "Platform", "value": "Meta & Google Ads" }
+    ],
+    "tags": ["Sample", "Meta Ads", "Lead Funnel"],
+    "date": "2026-12-01",
+    "featured": true,
+    "isSample": true,
+    "order": 1
+  },
+  {
+    "id": "sample-2",
+    "title": "High-Intent Search Architecture",
+    "slug": "sample-high-intent-search-architecture",
+    "category": "Ad Campaign",
+    "client": "Sample project",
+    "shortDescription": "Sample project demonstrating radius-targeted campaign messaging structured to turn local search intent into calls.",
+    "fullDescription": "This is a sample project placeholder for a real estate, hospitality, or local service search campaign. Edit or delete this item from /admin once your first verified case study assets are ready to publish.",
+    "coverImage": "/projects/sample-ad-monolith.png",
+    "gallery": [
+      "/projects/sample-ad-monolith.png",
+      "/projects/sample-ad-signal.png"
+    ],
+    "videoUrl": "",
+    "results": [
+      { "label": "Status", "value": "Sample project" },
+      { "label": "Focus", "value": "Local Enquiries" }
+    ],
+    "tags": ["Sample", "Google Ads", "NCR Targeting"],
+    "date": "2026-11-20",
+    "featured": true,
+    "isSample": true,
+    "order": 2
+  },
+  {
+    "id": "sample-3",
+    "title": "First-Second Hook Reel",
+    "slug": "sample-first-second-hook-reel",
+    "category": "Reel/Edit",
+    "client": "Sample project",
+    "shortDescription": "Sample project illustrating our fast-paced, colour-graded, captioned reel format designed to stop the scroll instantly.",
+    "fullDescription": "This sample reel entry highlights where your uploaded MP4, YouTube Shorts, Instagram Reel, or Google Drive link will play inside the case study view. Upload your real footage inside /admin anytime.",
+    "coverImage": "/projects/sample-reel-lens.png",
+    "gallery": [
+      "/projects/sample-reel-lens.png",
+      "/projects/sample-reel-sphere.png"
+    ],
+    "videoUrl": "",
+    "results": [
+      { "label": "Status", "value": "Sample project" },
+      { "label": "Format", "value": "9:16 Short-Form" }
+    ],
+    "tags": ["Sample", "Reels", "Colour Grading"],
+    "date": "2026-11-12",
+    "featured": true,
+    "isSample": true,
+    "order": 3
+  },
+  {
+    "id": "sample-4",
+    "title": "Cinematic Product Cut",
+    "slug": "sample-cinematic-product-cut",
+    "category": "Reel/Edit",
+    "client": "Sample project",
+    "shortDescription": "Sample project framing dark moody lighting, kinetic motion cuts, and crisp sound design for product storytelling.",
+    "fullDescription": "Use this sample slot as a template for brand films, launch teasers, showroom walkthroughs, or event highlight reels. All copy, thumbnails, and video embeds are editable via /admin.",
+    "coverImage": "/projects/sample-reel-sphere.png",
+    "gallery": [
+      "/projects/sample-reel-sphere.png",
+      "/projects/sample-reel-lens.png"
+    ],
+    "videoUrl": "",
+    "results": [
+      { "label": "Status", "value": "Sample project" },
+      { "label": "Production", "value": "In-House Studio" }
+    ],
+    "tags": ["Sample", "Cinematography", "Editing"],
+    "date": "2026-11-04",
+    "featured": true,
+    "isSample": true,
+    "order": 4
+  },
+  {
+    "id": "sample-5",
+    "title": "Monochrome Signal Identity",
+    "slug": "sample-monochrome-signal-identity",
+    "category": "Digital Design",
+    "client": "Sample project",
+    "shortDescription": "Sample project showcasing an unmistakable red, black, and white visual identity direction built for cross-platform consistency.",
+    "fullDescription": "This sample digital design showcase demonstrates gallery slides, tags, and structured metadata for logos, visual identities, and brand books. Swap the images in /admin with your live design exports.",
+    "coverImage": "/projects/sample-design-identity.png",
+    "gallery": [
+      "/projects/sample-design-identity.png",
+      "/projects/sample-design-carousel.png"
+    ],
+    "videoUrl": "",
+    "results": [
+      { "label": "Status", "value": "Sample project" },
+      { "label": "Deliverable", "value": "Brand System" }
+    ],
+    "tags": ["Sample", "Identity", "Art Direction"],
+    "date": "2026-10-24",
+    "featured": true,
+    "isSample": true,
+    "order": 5
+  },
+  {
+    "id": "sample-6",
+    "title": "Editorial Carousel System",
+    "slug": "sample-editorial-carousel-system",
+    "category": "Digital Design",
+    "client": "Sample project",
+    "shortDescription": "Sample project demonstrating swipe-ready carousel layouts and campaign ad creatives engineered for visual authority.",
+    "fullDescription": "Replace this sample project in /admin with your own carousel sets, static ad series, or offer posters. Multiple gallery images are automatically displayed in an interactive lightbox.",
+    "coverImage": "/projects/sample-design-carousel.png",
+    "gallery": [
+      "/projects/sample-design-carousel.png",
+      "/projects/sample-design-identity.png"
+    ],
+    "videoUrl": "",
+    "results": [
+      { "label": "Status", "value": "Sample project" },
+      { "label": "Deliverable", "value": "Social & Ad Kit" }
+    ],
+    "tags": ["Sample", "Carousels", "Ad Creatives"],
+    "date": "2026-10-15",
+    "featured": true,
+    "isSample": true,
+    "order": 6
+  }
+]

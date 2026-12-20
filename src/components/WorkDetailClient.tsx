@@ -1,0 +1,299 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ExternalLink,
+  X,
+  Calendar,
+  Sparkles,
+} from "lucide-react";
+import { Project } from "@/types/project";
+import { parseVideoUrl } from "@/lib/video";
+import { buildWhatsAppUrl } from "@/lib/brand";
+import { useGlobal } from "./GlobalContext";
+
+interface WorkDetailClientProps {
+  project: Project;
+  prevProject: Project | null;
+  nextProject: Project | null;
+}
+
+export function WorkDetailClient({
+  project,
+  prevProject,
+  nextProject,
+}: WorkDetailClientProps) {
+  const { navigateWithTransition } = useGlobal();
+  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const video = parseVideoUrl(project.videoUrl);
+  const galleryItems =
+    project.gallery && project.gallery.length > 0
+      ? project.gallery
+      : [project.coverImage];
+
+  return (
+    <div className="relative pt-28 sm:pt-36">
+      <article className="mx-auto max-w-[1280px] px-4 pb-28 sm:px-8 lg:px-12">
+        <Link
+          href="/work"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateWithTransition("/work");
+          }}
+          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#929292] transition-colors hover:text-[#E8272A]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to Work
+        </Link>
+
+        <header className="mt-8">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em]">
+            <span className="rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-3.5 py-1 text-white">
+              {project.category}
+            </span>
+            {project.isSample && (
+              <span className="rounded-full border border-[#E8272A]/60 bg-[#5A1013]/40 px-3.5 py-1 text-white">
+                Sample project
+              </span>
+            )}
+            <span className="inline-flex items-center gap-1.5 text-[#929292]">
+              <Calendar className="h-3.5 w-3.5 text-[#E8272A]" />
+              {project.date}
+            </span>
+          </div>
+
+          <h1 className="font-display text-hero mt-5 text-white">
+            {project.title}
+          </h1>
+
+          <p className="mt-5 max-w-3xl text-lg font-light leading-relaxed text-white/85">
+            {project.shortDescription}
+          </p>
+        </header>
+
+        {/* Hero Media */}
+        <div className="mt-12 overflow-hidden rounded-3xl border border-white/15 bg-[#0F0E0F] shadow-[0_30px_80px_rgba(90,16,19,0.35)]">
+          {video?.kind === "direct" && video.embedUrl ? (
+            <video
+              src={video.embedUrl}
+              controls
+              playsInline
+              poster={project.coverImage}
+              className="aspect-video w-full object-cover"
+            />
+          ) : video?.embedUrl ? (
+            <iframe
+              src={video.embedUrl}
+              title={project.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="aspect-video w-full"
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setLightboxImg(project.coverImage)}
+              data-cursor="view"
+              className="block w-full overflow-hidden"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={project.coverImage}
+                alt={project.title}
+                className="aspect-video w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
+            </button>
+          )}
+        </div>
+
+        {video?.kind === "external" && (
+          <div className="mt-4">
+            <a
+              href={video.originalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E8272A]/50 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white hover:bg-[#E8272A]"
+            >
+              Watch Video Link
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        )}
+
+        {/* Meta + Description + Results */}
+        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-7">
+            <h2 className="font-display text-3xl text-white">Overview</h2>
+            <p className="whitespace-pre-line text-base font-light leading-relaxed text-[#929292]">
+              {project.fullDescription || project.shortDescription}
+            </p>
+
+            {project.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-white/15 bg-[#0F0E0F]/70 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white/85"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <aside className="space-y-5 lg:col-span-5">
+            {project.client && (
+              <div className="glass-panel rounded-2xl p-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#E8272A]">
+                  Client
+                </p>
+                <p className="mt-1 font-display text-2xl text-white">
+                  {project.client}
+                </p>
+              </div>
+            )}
+
+            {project.results.length > 0 && (
+              <div className="glass-panel rounded-2xl p-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#E8272A]">
+                  Highlights
+                </p>
+                <dl className="mt-4 space-y-3">
+                  {project.results.map((r, i) => (
+                    <div
+                      key={`${r.label}-${i}`}
+                      className="flex items-center justify-between border-b border-white/10 pb-2.5 last:border-b-0 last:pb-0"
+                    >
+                      <dt className="text-xs uppercase tracking-[0.18em] text-[#929292]">
+                        {r.label}
+                      </dt>
+                      <dd className="font-display text-xl text-white">
+                        {r.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+
+            <a
+              href={buildWhatsAppUrl(
+                `Hi Markrise Media! I saw "${project.title}" and want to discuss a similar project.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-transform hover:scale-[1.02]"
+            >
+              <Sparkles className="h-4 w-4" />
+              Request Something Similar
+            </a>
+          </aside>
+        </div>
+
+        {/* Multi-image Gallery */}
+        {galleryItems.length > 1 && (
+          <section className="mt-16">
+            <h2 className="font-display text-3xl text-white">Gallery</h2>
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              {galleryItems.map((img, i) => (
+                <button
+                  key={`${img}-${i}`}
+                  type="button"
+                  onClick={() => setLightboxImg(img)}
+                  data-cursor="view"
+                  className="overflow-hidden rounded-2xl border border-white/15 bg-[#0F0E0F] transition-colors hover:border-[#E8272A]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={img}
+                    alt={`${project.title} gallery ${i + 1}`}
+                    className="aspect-video w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Prev / Next Navigation */}
+        <nav className="mt-20 grid grid-cols-1 gap-4 border-t border-white/10 pt-10 sm:grid-cols-2">
+          {prevProject ? (
+            <a
+              href={`/work/${prevProject.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateWithTransition(`/work/${prevProject.slug}`);
+              }}
+              className="glass-panel group rounded-2xl p-6 transition-colors hover:border-[#E8272A]"
+            >
+              <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.24em] text-[#929292]">
+                <ArrowLeft className="h-3.5 w-3.5 text-[#E8272A]" />
+                Previous
+              </span>
+              <p className="mt-2 font-display text-2xl text-white group-hover:text-[#E8272A]">
+                {prevProject.title}
+              </p>
+            </a>
+          ) : (
+            <div />
+          )}
+
+          {nextProject && (
+            <a
+              href={`/work/${nextProject.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateWithTransition(`/work/${nextProject.slug}`);
+              }}
+              className="glass-panel group rounded-2xl p-6 text-left transition-colors hover:border-[#E8272A] sm:text-right"
+            >
+              <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.24em] text-[#929292]">
+                Next
+                <ArrowRight className="h-3.5 w-3.5 text-[#E8272A]" />
+              </span>
+              <p className="mt-2 font-display text-2xl text-white group-hover:text-[#E8272A]">
+                {nextProject.title}
+              </p>
+            </a>
+          )}
+        </nav>
+      </article>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightboxImg && (
+          <motion.div
+            role="dialog"
+            aria-label="Image preview"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxImg(null)}
+            className="fixed inset-0 z-[140] flex items-center justify-center bg-[#0F0E0F]/95 p-4 backdrop-blur-xl"
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxImg(null)}
+              aria-label="Close preview"
+              className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white hover:border-[#E8272A]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={lightboxImg}
+              alt={project.title}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[88vh] max-w-[92vw] rounded-2xl border border-white/15 object-contain"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
