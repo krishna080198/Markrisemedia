@@ -3,6 +3,7 @@ import { Anton, Poppins } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { BRAND } from "@/lib/brand";
+import { Analytics } from "@vercel/analytics/next";
 
 const anton = Anton({
   subsets: ["latin"],
@@ -94,6 +95,7 @@ export default function RootLayout({
           }}
         />
         <AppShell>{children}</AppShell>
+        <Analytics />
       </body>
     </html>
   );
