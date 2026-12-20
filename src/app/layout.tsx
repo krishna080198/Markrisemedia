@@ -1,8 +1,10 @@
+
 import type { Metadata, Viewport } from "next";
 import { Anton, Poppins } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { BRAND } from "@/lib/brand";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
 const anton = Anton({
@@ -20,7 +22,8 @@ const poppins = Poppins({
 });
 
 const siteUrl = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL || "https://markrisemedia.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://markrisemedia.vercel.app"
 ).origin;
 
 export const metadata: Metadata = {
@@ -95,8 +98,10 @@ export default function RootLayout({
           }}
         />
         <AppShell>{children}</AppShell>
+        <SpeedInsights />
         <Analytics />
       </body>
     </html>
   );
 }
+
