@@ -83,9 +83,7 @@ export default function RootLayout({
     logo: `${siteUrl}/logo.png`,
     telephone: "+91-79833-84797",
     areaServed: ["Noida", "Delhi", "Delhi NCR"],
-    sameAs: [
-      `https://wa.me/${BRAND.whatsappNumber}`,
-    ],
+    sameAs: [`https://wa.me/${BRAND.whatsappNumber}`],
   };
 
   return (
@@ -104,4 +102,3 @@ export default function RootLayout({
     </html>
   );
 }
-
