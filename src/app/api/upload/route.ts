@@ -17,7 +17,7 @@ const ALLOWED_VIDEO_TYPES = new Set([
   "video/webm",
   "video/quicktime",
 ]);
-const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 const MAX_VIDEO_BYTES = 60 * 1024 * 1024;
 
 export async function POST(request: NextRequest) {
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
 
     if (isImage && file.size > MAX_IMAGE_BYTES) {
       return NextResponse.json(
-        { error: "Image must be 10 MB or smaller." },
+        { error: "Image must be 4 MB or smaller after optimization." },
         { status: 400 }
       );
     }
@@ -57,13 +57,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const supabase = getSupabaseServerClient();
+    if (!supabase && process.env.VERCEL) {
+      return NextResponse.json(
+        {
+          error:
+            "Cloud uploads are not configured. Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in your Vercel environment.",
+        },
+        { status: 503 }
+      );
+    }
+
     const buffer = Buffer.from(await file.arrayBuffer());
     const ext = (file.name.split(".").pop() || (isImage ? "png" : "mp4"))
       .toLowerCase()
       .replace(/[^a-z0-9]/g, "");
     const safeName = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
 
-    const supabase = getSupabaseServerClient();
     if (supabase) {
       const bucket = getSupabaseBucket();
       const { error } = await supabase.storage

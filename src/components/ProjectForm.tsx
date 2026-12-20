@@ -9,6 +9,49 @@ import {
   ProjectResult,
 } from "@/types/project";
 
+const MAX_IMAGE_UPLOAD_BYTES = 4 * 1024 * 1024;
+
+async function prepareImageForUpload(file: File): Promise<File> {
+  if (file.size <= MAX_IMAGE_UPLOAD_BYTES) return file;
+  if (file.type === "image/gif") {
+    throw new Error("Animated GIFs must be 4 MB or smaller to upload.");
+  }
+
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    throw new Error("This image is too large to upload. Please use JPG, PNG, or WebP under 4 MB.");
+  }
+
+  const maxDimension = 1920;
+  const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  const context = canvas.getContext("2d");
+  if (!context) {
+    bitmap.close();
+    throw new Error("Could not prepare this image for upload.");
+  }
+
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+
+  for (const quality of [0.82, 0.68, 0.55]) {
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/webp", quality)
+    );
+    if (!blob) break;
+    if (blob.size <= MAX_IMAGE_UPLOAD_BYTES) {
+      const name = `${file.name.replace(/\.[^.]+$/, "")}.webp`;
+      return new File([blob], name, { type: "image/webp", lastModified: file.lastModified });
+    }
+  }
+
+  throw new Error("Could not reduce this image below 4 MB. Please choose a smaller image.");
+}
+
 interface ProjectFormProps {
   initial?: Project | null;
   onSave: (data: Partial<Project>) => Promise<void>;
@@ -53,14 +96,25 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
   const videoInputRef = useRef<HTMLInputElement>(null);
 
   const uploadFile = async (file: File): Promise<string | null> => {
+    const upload = file.type.startsWith("image/")
+      ? await prepareImageForUpload(file)
+      : file;
     const fd = new FormData();
-    fd.append("file", file);
+    fd.append("file", upload);
     const res = await fetch("/api/upload", { method: "POST", body: fd });
-    const data = await res.json();
+    const data = await res.json().catch(() => null);
     if (!res.ok) {
-      throw new Error(data.error || "Upload failed");
+      throw new Error(
+        data?.error ||
+          (res.status === 413
+            ? "Upload is too large for the server. Please choose a smaller image."
+            : "Upload failed.")
+      );
     }
-    return data.url as string;
+    if (typeof data?.url !== "string") {
+      throw new Error("Upload completed without returning an image URL.");
+    }
+    return data.url;
   };
 
   const handleCoverFiles = async (files: FileList | null) => {
@@ -284,7 +338,10 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
             type="file"
             accept="image/*"
             className="hidden"
-            onChange={(e) => handleCoverFiles(e.target.files)}
+            onChange={(e) => {
+              handleCoverFiles(e.target.files);
+              e.target.value = "";
+            }}
           />
           {uploading === "cover" ? (
             <Loader2 className="h-6 w-6 animate-spin text-[#E8272A]" />
@@ -292,7 +349,7 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
             <Upload className="h-6 w-6 text-[#E8272A]" />
           )}
           <p className="mt-2 text-xs text-white/85">
-            Drop cover image here or click to browse (WebP, PNG, JPG)
+            Drop cover image here or click to browse (large images auto-compress)
           </p>
         </div>
         <input
@@ -343,7 +400,10 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
             accept="image/*"
             multiple
             className="hidden"
-            onChange={(e) => handleGalleryFiles(e.target.files)}
+            onChange={(e) => {
+              handleGalleryFiles(e.target.files);
+              e.target.value = "";
+            }}
           />
           {uploading === "gallery" ? (
             <Loader2 className="h-5 w-5 animate-spin text-[#E8272A]" />
@@ -402,7 +462,10 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
             type="file"
             accept="video/mp4,video/webm,video/quicktime"
             className="hidden"
-            onChange={(e) => handleVideoFiles(e.target.files)}
+            onChange={(e) => {
+              handleVideoFiles(e.target.files);
+              e.target.value = "";
+            }}
           />
           <button
             type="button"

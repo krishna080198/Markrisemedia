@@ -10,18 +10,15 @@ import { useGlobal } from "@/components/GlobalContext";
 const CARD_VERTEX = /* glsl */ `
   uniform float uVelocity;
   uniform float uHover;
-  uniform float uTime;
   varying vec2 vUv;
 
   void main() {
     vUv = uv;
     vec3 pos = position;
-    // Curved bend based on horizontal drag/scroll velocity
     float curve = sin(uv.x * 3.14159265);
     pos.z += curve * 0.24;
     pos.x += sin(uv.y * 3.14159265) * uVelocity * 0.08;
-    // Subtle hover ripple
-    pos.z += sin(uv.x * 12.0 + uTime * 4.0) * 0.028 * uHover;
+    pos.z += uHover * 0.015;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
   }
 `;
@@ -29,32 +26,16 @@ const CARD_VERTEX = /* glsl */ `
 const CARD_FRAGMENT = /* glsl */ `
   uniform sampler2D uTexture;
   uniform float uHover;
-  uniform float uVelocity;
-  uniform float uTime;
   uniform float uActive;
   varying vec2 vUv;
 
   void main() {
-    vec2 uv = vUv;
-    // Hover ripple distortion
-    float ripple = sin((uv.x + uv.y) * 18.0 - uTime * 5.0) * 0.008 * uHover;
-    uv += ripple;
-
-    // RGB chromatic split on hover or high velocity
-    float split = (0.004 * uHover) + min(0.015, abs(uVelocity) * 0.0045);
-    float r = texture2D(uTexture, clamp(uv + vec2(split, 0.0), 0.0, 1.0)).r;
-    float g = texture2D(uTexture, clamp(uv, 0.0, 1.0)).g;
-    float b = texture2D(uTexture, clamp(uv - vec2(split, 0.0), 0.0, 1.0)).b;
-    vec3 col = vec3(r, g, b);
-
-    // Subtle brightness boost for active center slide
-    col *= mix(0.68, 1.08, max(uActive, uHover));
-
-    // Thin crimson rim glow on edges when hovered
+    vec3 col = texture2D(uTexture, vUv).rgb;
+    col *= mix(0.78, 1.04, max(uActive, uHover));
     float edgeX = smoothstep(0.0, 0.04, vUv.x) * smoothstep(1.0, 0.96, vUv.x);
     float edgeY = smoothstep(0.0, 0.06, vUv.y) * smoothstep(1.0, 0.94, vUv.y);
     float border = 1.0 - edgeX * edgeY;
-    col = mix(col, vec3(0.91, 0.153, 0.165), border * (0.28 + 0.52 * uHover));
+    col = mix(col, vec3(0.91, 0.153, 0.165), border * (0.15 + 0.25 * uHover));
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -95,7 +76,6 @@ function GalleryPlane({
       uTexture: { value: texture },
       uHover: { value: 0 },
       uVelocity: { value: 0 },
-      uTime: { value: 0 },
       uActive: { value: 0 },
     }),
     [texture]
@@ -103,7 +83,6 @@ function GalleryPlane({
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    uniforms.uTime.value += dt;
     uniforms.uHover.value = THREE.MathUtils.lerp(
       uniforms.uHover.value,
       hovered ? 1 : 0,
@@ -151,7 +130,7 @@ function GalleryPlane({
       }}
       onPointerOut={() => setHovered(false)}
     >
-      <planeGeometry args={[3.55, 2.05, 24, 16]} />
+      <planeGeometry args={[3.55, 2.05, 12, 8]} />
       <shaderMaterial
         vertexShader={CARD_VERTEX}
         fragmentShader={CARD_FRAGMENT}
@@ -311,9 +290,9 @@ export function WorkGallery3D({ projects }: WorkGallery3DProps) {
         >
           {visible && (
             <Canvas
-              dpr={[1, 1.5]}
+              dpr={1}
               camera={{ position: [0, 0.05, 5.2], fov: 46 }}
-              gl={{ alpha: true, antialias: true }}
+              gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
             >
               <GalleryScene
                 projects={items}
