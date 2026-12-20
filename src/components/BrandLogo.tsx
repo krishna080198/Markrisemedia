@@ -13,7 +13,7 @@ export function BrandLogo({ className = "", size = "md" }: BrandLogoProps) {
 
   const dims =
     size === "sm"
-      ? "h-8 max-w-[150px] w-auto sm:h-9"
+      ? "h-8 w-8 shrink-0 sm:h-9 sm:w-9"
       : size === "lg"
       ? "h-20 w-auto sm:h-24"
       : "h-11 w-auto sm:h-12";
@@ -29,7 +29,9 @@ export function BrandLogo({ className = "", size = "md" }: BrandLogoProps) {
           src="/logo.png"
           alt="Markrise Media"
           onError={() => setImgFailed(true)}
-          className={`${dims} object-contain mix-blend-lighten contrast-115`}
+          className={`${dims} max-w-full object-contain mix-blend-lighten contrast-115`}
+          width={312}
+          height={312}
           style={{
             maskImage:
               "radial-gradient(ellipse 92% 70% at 50% 50%, #000 72%, transparent 100%)",
@@ -46,7 +48,13 @@ export function BrandLogo({ className = "", size = "md" }: BrandLogoProps) {
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       <svg
         viewBox="0 0 80 80"
-        className={size === "lg" ? "h-16 w-16" : "h-10 w-10"}
+        className={
+          size === "lg"
+            ? "h-16 w-16"
+            : size === "sm"
+            ? "h-8 w-8 sm:h-9 sm:w-9"
+            : "h-10 w-10"
+        }
         aria-hidden="true"
       >
         <path

@@ -64,14 +64,14 @@ export function Navbar() {
             href="/"
             onClick={(e) => handleLink(e, "/")}
             aria-label="Markrise Media Home"
-            className="flex shrink-0 items-center"
+            className="flex h-10 max-w-[160px] shrink-0 items-center overflow-hidden"
           >
             <BrandLogo size="sm" />
           </Link>
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-7 lg:flex"
+            className="hidden min-w-0 items-center gap-5 xl:flex"
           >
             {NAV_LINKS.map((link) => {
               const active =
@@ -98,7 +98,7 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden shrink-0 items-center gap-3 xl:flex">
             <a
               href={BRAND.phoneHref}
               className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-2 text-[11px] font-semibold tracking-wider text-white/90 transition-colors hover:border-[#E8272A] hover:text-white"
@@ -121,7 +121,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#0F0E0F]/80 text-white lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#0F0E0F]/80 text-white xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -133,7 +133,7 @@ export function Navbar() {
           <motion.div
             role="dialog"
             aria-label="Mobile Navigation"
-            className="fixed inset-0 z-[79] flex min-h-[100dvh] flex-col justify-between overflow-y-auto bg-[#0F0E0F]/98 px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(7rem,env(safe-area-inset-top))] backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-[79] flex min-h-[100dvh] flex-col justify-between overflow-y-auto bg-[#0F0E0F]/98 px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(7rem,env(safe-area-inset-top))] backdrop-blur-2xl xl:hidden"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}

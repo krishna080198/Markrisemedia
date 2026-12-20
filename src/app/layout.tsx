@@ -18,7 +18,9 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://markrisemedia.com";
+const siteUrl = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL || "https://markrisemedia.vercel.app"
+).origin;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
