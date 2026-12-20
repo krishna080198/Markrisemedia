@@ -8,7 +8,6 @@ import {
   MapPin,
   BookOpen,
   TrendingUp,
-  Award,
   GraduationCap,
   Mail,
 } from "lucide-react";
