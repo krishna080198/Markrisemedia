@@ -55,11 +55,11 @@ export function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-[80] transition-all duration-300 ${
           scrolled
-            ? "border-b border-white/10 bg-[#0F0E0F]/82 py-2.5 backdrop-blur-xl"
-            : "bg-gradient-to-b from-[#0F0E0F]/88 to-transparent py-4"
+            ? "border-b border-white/10 bg-[#0F0E0F]/88 py-1.5 backdrop-blur-xl"
+            : "bg-gradient-to-b from-[#0F0E0F]/88 to-transparent py-1.5"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-10 w-full max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-12">
           <Link
             href="/"
             onClick={(e) => handleLink(e, "/")}

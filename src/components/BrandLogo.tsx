@@ -13,7 +13,7 @@ export function BrandLogo({ className = "", size = "md" }: BrandLogoProps) {
 
   const dims =
     size === "sm"
-      ? "h-10 w-auto"
+      ? "h-8 max-w-[150px] w-auto sm:h-9"
       : size === "lg"
       ? "h-20 w-auto sm:h-24"
       : "h-11 w-auto sm:h-12";

@@ -172,7 +172,7 @@ export default function AdminPage() {
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5A1013] to-[#E8272A] text-white">
             <Lock className="h-6 w-6" />
           </div>
-          <h1 className="font-display text-4xl mt-5 text-white">
+          <h1 className="mt-5 font-display text-3xl text-white sm:text-4xl">
             Admin Access
           </h1>
           <p className="mt-2 text-sm font-light text-[#929292]">

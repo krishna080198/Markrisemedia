@@ -125,12 +125,12 @@ video {
 }
 
 .text-hero {
-  font-size: clamp(3.4rem, 11.5vw, 10.5rem);
+  font-size: clamp(3.2rem, 8vw, 7.5rem);
   line-height: 0.88;
 }
 
 .text-section {
-  font-size: clamp(2.4rem, 6.2vw, 5.8rem);
+  font-size: clamp(2.25rem, 5.2vw, 4.75rem);
   line-height: 0.93;
 }
 
