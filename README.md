@@ -103,7 +103,7 @@ src/
   app/
     page.tsx                 # Home scroll journey
     services/page.tsx        # 6 full-screen service scenes with 3D shader moods
-    work/page.tsx            # Filterable masonry/3D work grid
+    work/page.tsx            # Filterable static work grid
     work/[slug]/page.tsx     # Case study detail + lightbox + video embeds
     about/page.tsx           # Brand story, 3D values, timeline, flip role cards
     contact/page.tsx         # WhatsApp-connected lead form + direct contact
@@ -112,10 +112,11 @@ src/
     opengraph-image.tsx      # Dynamic brand OG image
     sitemap.ts / robots.ts   # SEO metadata generators
   components/
-    three/                   # PersistentCanvas, ArcTunnel, LikesMorphScene, WorkGallery3D, ServiceSceneCanvas, AboutShapesCanvas
+    three/                   # PersistentCanvas, ArcTunnel, LikesMorphScene, ServiceSceneCanvas, AboutShapesCanvas
     ArcLoader.tsx            # 3D signal arc intro loader
     BrandLogo.tsx            # /logo.png wrapper + exact SVG fallback
     ContactPanel.tsx         # Reusable WhatsApp lead capture form
+    FeaturedProjects.tsx     # Static featured-project cover grid
     FilmOverlay.tsx          # Film grain, vignette & red scroll progress bar
     FloatingWhatsApp.tsx     # Persistent WhatsApp button
     Footer.tsx / Navbar.tsx  # Brand chrome + scramble links + mobile drawer

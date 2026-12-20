@@ -23,14 +23,10 @@ import { MarqueeStrip } from "./MarqueeStrip";
 import { ServiceCard3D } from "./ServiceCard3D";
 import { ContactPanel } from "./ContactPanel";
 import { MeetFounderSection } from "./MeetFounderSection";
+import { FeaturedProjects } from "./FeaturedProjects";
 
 const LikesMorphScene = dynamic(
   () => import("./three/LikesMorphScene").then((m) => m.LikesMorphScene),
-  { ssr: false }
-);
-
-const WorkGallery3D = dynamic(
-  () => import("./three/WorkGallery3D").then((m) => m.WorkGallery3D),
   { ssr: false }
 );
 
@@ -283,7 +279,7 @@ export function HomeClient({ featuredProjects }: HomeClientProps) {
           </Link>
         </div>
 
-        <WorkGallery3D projects={featuredProjects} />
+        <FeaturedProjects projects={featuredProjects} />
       </section>
 
       {/* MARQUEE BOTTOM */}
