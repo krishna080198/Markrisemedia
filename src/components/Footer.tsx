@@ -35,9 +35,9 @@ export function Footer() {
               <BrandLogo size="lg" />
             </Link>
             <p className="mt-5 max-w-md text-sm font-light leading-relaxed text-[#929292]">
-              Likes don&apos;t pay the bills, leads do. We combine performance
-              ads, cinematic reels, and unmistakable design to turn attention
-              into real enquiries for brands across Noida, Delhi &amp; NCR.
+              We combine performance ads, cinematic reels, and unmistakable
+              design to help brands cut through the noise and turn attention
+              into real enquiries across Noida, Delhi &amp; NCR.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
@@ -146,7 +146,7 @@ export function Footer() {
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#929292] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Markrise Media. All rights reserved.</p>
           <p className="uppercase tracking-[0.28em]">
-            Boost your brand · <span className="text-[#E8272A]">Likes ≠ Leads</span>
+            {BRAND.tagline}
           </p>
         </div>
       </div>

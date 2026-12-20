@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useGlobal } from "./GlobalContext";
 import { BrandLogo } from "./BrandLogo";
+import { BRAND } from "@/lib/brand";
 
 export function ArcLoader() {
   const { loaderDone, setLoaderDone } = useGlobal();
@@ -141,12 +142,12 @@ export function ArcLoader() {
             </motion.div>
 
             <motion.p
-              className="mt-3 text-[11px] uppercase tracking-[0.42em] text-[#929292]"
+              className="mt-3 text-center text-[11px] uppercase tracking-[0.14em] text-[#929292]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.68, duration: 0.4 }}
             >
-              Likes ≠ Leads
+              {BRAND.tagline}
             </motion.p>
           </motion.div>
 

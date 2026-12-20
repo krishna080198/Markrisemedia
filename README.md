@@ -1,6 +1,6 @@
 # Markrise Media — Website & Portfolio CMS
 
-A multi-page, WebGL-driven digital agency website for **Markrise Media** (`Likes ≠ Leads`), built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Three.js / React Three Fiber**, **GSAP + ScrollTrigger**, **Lenis**, and **Framer Motion**.
+A multi-page, WebGL-driven digital agency website for **Markrise Media** (`Mark Your Presence. Rise Above the Noise.`), built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Three.js / React Three Fiber**, **GSAP + ScrollTrigger**, **Lenis**, and **Framer Motion**.
 
 ---
 

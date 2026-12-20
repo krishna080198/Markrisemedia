@@ -2,7 +2,6 @@ export const BRAND = {
   name: "Markrise Media",
   shortName: "Markrise",
   tagline: "Mark Your Presence. Rise Above the Noise.",
-  coreMessage: "Likes ≠ Leads.",
   description:
     "Performance marketing and media creation agency Based in Delh NCR turning attention into real enquiries through performance ads, cinematic reels, and unmistakable design.",
   phoneDisplay: "+91 79833 84797",
@@ -42,11 +41,10 @@ export const MARQUEE_ITEMS_TOP = [
 ] as const;
 
 export const MARQUEE_ITEMS_BOTTOM = [
-  "LIKES ≠ LEADS",
+  "MARK YOUR PRESENCE. RISE ABOVE THE NOISE.",
   "FREE AD AUDIT",
   "DELHI NCR",
   "BUILT FOR ENQUIRIES",
-  "BOOST YOUR BRAND",
   "IN-HOUSE PRODUCTION",
 ] as const;
 

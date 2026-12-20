@@ -25,7 +25,7 @@ const siteUrl = new URL(
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Markrise Media — Boost Your Brand | Likes ≠ Leads",
+    default: "Markrise Media — Mark Your Presence. Rise Above the Noise.",
     template: "%s | Markrise Media",
   },
   description: BRAND.description,
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "digital design agency",
   ],
   openGraph: {
-    title: "Markrise Media — Boost Your Brand | Likes ≠ Leads",
+    title: "Markrise Media — Mark Your Presence. Rise Above the Noise.",
     description: BRAND.description,
     url: siteUrl,
     siteName: "Markrise Media",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Markrise Media — Boost Your Brand",
+    title: "Markrise Media — Mark Your Presence. Rise Above the Noise.",
     description: BRAND.description,
   },
   robots: {

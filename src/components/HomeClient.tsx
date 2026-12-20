@@ -91,8 +91,8 @@ export function HomeClient({ featuredProjects }: HomeClientProps) {
           </motion.div>
 
           <h1 className="font-display text-hero tracking-tight text-white">
-            <span className="block">BOOST</span>
-            <span className="block text-brand-gradient">YOUR BRAND</span>
+            <span className="block">MARK YOUR PRESENCE.</span>
+            <span className="block text-brand-gradient">RISE ABOVE THE NOISE.</span>
           </h1>
 
           {/* Rotating line */}
@@ -115,9 +115,8 @@ export function HomeClient({ featuredProjects }: HomeClientProps) {
           </div>
 
           <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-[#929292] sm:text-base">
-            Likes don&apos;t pay the bills, leads do. Every ad, reel, and design
-            we build is engineered to get your brand noticed and fill your
-            pipeline with real enquiries.
+            Every ad, reel, and design we build is engineered to cut through
+            the noise and fill your pipeline with real enquiries.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -213,15 +212,16 @@ export function HomeClient({ featuredProjects }: HomeClientProps) {
         </div>
       </section>
 
-      {/* SCROLL 3: LIKES ≠ LEADS (Morphing 3D Liquid Shader) */}
+      {/* SCROLL 3: OUR PROMISE */}
       <section className="relative overflow-hidden px-4 py-24 sm:px-8 lg:px-12 lg:py-32">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#E8272A]">
-              Core Belief
+              Our Promise
             </p>
             <h2 className="font-display text-section mt-3 text-white">
-              LIKES <span className="text-[#E8272A]">≠</span> LEADS
+              <span className="block">MARK YOUR PRESENCE.</span>
+              <span className="block text-[#E8272A]">RISE ABOVE THE NOISE.</span>
             </h2>
             <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-white/85">
               Anyone can chase empty views. We engineer campaigns, hooks, and

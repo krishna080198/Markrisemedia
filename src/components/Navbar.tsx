@@ -165,7 +165,7 @@ export function Navbar() {
 
             <div className="space-y-4 border-t border-white/10 pt-6">
               <p className="text-xs uppercase tracking-[0.25em] text-[#929292]">
-                {BRAND.coreMessage} · {BRAND.location}
+                {BRAND.tagline} · {BRAND.location}
               </p>
               <a
                 href="/contact"

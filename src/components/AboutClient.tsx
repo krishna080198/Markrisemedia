@@ -56,12 +56,9 @@ export function AboutClient() {
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <p className="text-lg font-light leading-relaxed text-white/90 lg:col-span-7">
             Markrise Media is a digital marketing and media creation agency
-            built for brands that want more than pretty feeds. We believe{" "}
-            <strong className="font-semibold text-[#E8272A]">
-              likes don&apos;t pay the bills, leads do
-            </strong>
-            . So everything we make—from an ad to a reel to a post design—is
-            engineered to get noticed and bring in real enquiries.
+            built for brands that want more than pretty feeds. Everything we
+            make—from an ad to a reel to a post design—is engineered to rise
+            above the noise and bring in real enquiries.
           </p>
           <div className="glass-panel rounded-2xl p-6 lg:col-span-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E8272A]">

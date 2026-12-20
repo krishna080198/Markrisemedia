@@ -33,18 +33,18 @@ export default function OpenGraphImage() {
           MARKRISE MEDIA · NOIDA & DELHI NCR
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <div style={{ fontSize: 96, fontWeight: 900, lineHeight: 0.92 }}>
-            BOOST
+          <div style={{ fontSize: 76, fontWeight: 900, lineHeight: 0.95 }}>
+            MARK YOUR PRESENCE.
           </div>
           <div
             style={{
-              fontSize: 96,
+              fontSize: 76,
               fontWeight: 900,
-              lineHeight: 0.92,
+              lineHeight: 0.95,
               color: "#E8272A",
             }}
           >
-            YOUR BRAND.
+            RISE ABOVE THE NOISE.
           </div>
         </div>
         <div
@@ -58,7 +58,6 @@ export default function OpenGraphImage() {
             color: "#929292",
           }}
         >
-          <span>Likes ≠ Leads.</span>
           <span style={{ color: "#FFFFFF" }}>+91 79833 84797</span>
         </div>
       </div>
