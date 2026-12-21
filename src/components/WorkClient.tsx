@@ -40,20 +40,8 @@ export function WorkClient({ projects }: { projects: Project[] }) {
               className="font-display text-hero mt-3 text-white"
             />
             <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-[#929292] sm:text-base">
-              Browse campaigns, short-form reels, and digital design systems.
-              Entries currently marked &ldquo;Sample project&rdquo; are
-              placeholders you can replace anytime inside{" "}
-              <a
-                href="/admin"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateWithTransition("/admin");
-                }}
-                className="text-[#E8272A] underline underline-offset-4"
-              >
-                /admin
-              </a>
-              .
+              Explore campaigns, short-form films, and visual identities
+              created to help ambitious brands stand out and grow.
             </p>
           </div>
 
@@ -111,7 +99,7 @@ export function WorkClient({ projects }: { projects: Project[] }) {
                     <span className="text-[#E8272A]">{project.category}</span>
                     {project.isSample && (
                       <span className="rounded-full border border-[#E8272A]/50 bg-[#5A1013]/40 px-2 py-0.5 text-white">
-                        Sample project
+                        Concept
                       </span>
                     )}
                   </div>
@@ -148,7 +136,8 @@ export function WorkClient({ projects }: { projects: Project[] }) {
               No projects in this category yet.
             </p>
             <p className="mt-2 text-sm text-[#929292]">
-              Add your first project inside the /admin panel.
+              We&rsquo;re building out this collection. Explore another
+              category or get in touch to talk about your next project.
             </p>
           </div>
         )}

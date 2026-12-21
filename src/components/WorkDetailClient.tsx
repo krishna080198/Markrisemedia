@@ -57,7 +57,7 @@ export function WorkDetailClient({
             </span>
             {project.isSample && (
               <span className="rounded-full border border-[#E8272A]/60 bg-[#5A1013]/40 px-3.5 py-1 text-white">
-                Sample project
+                Concept
               </span>
             )}
             <span className="inline-flex items-center gap-1.5 text-[#929292]">

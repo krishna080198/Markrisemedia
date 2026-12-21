@@ -129,15 +129,6 @@ export function Footer() {
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </li>
-                <li className="pt-2">
-                  <a
-                    href="/admin"
-                    onClick={(e) => nav(e, "/admin")}
-                    className="text-xs uppercase tracking-[0.2em] text-[#929292]/80 transition-colors hover:text-[#E8272A]"
-                  >
-                    Portfolio Admin
-                  </a>
-                </li>
               </ul>
             </div>
           </div>
