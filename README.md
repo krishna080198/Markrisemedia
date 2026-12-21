@@ -85,7 +85,7 @@ create table if not exists leads (
 
 ## Managing Portfolio Items (`/admin`)
 1. Open `/admin` and enter your `ADMIN_PASSWORD`.
-2. Click **Add Project** to fill in title, slug, category (`Ad Campaign`, `Reel/Edit`, `Digital Design`), optional client, descriptions, drag-and-drop cover & gallery images, video upload or YouTube/Instagram/Google Drive link, optional key/value results, tags, date, and **Featured on Home 3D Gallery**. Oversized cover and gallery images are compressed in the browser before upload. Vercel deployments need the Supabase storage settings above; local filesystem uploads are for development only.
+2. Click **Add Project** to fill in title, slug, category (`Ad Campaign`, `Reel/Edit`, `Long-form Film`, `Digital Design`), optional client, descriptions, drag-and-drop cover & gallery images, a reel or film URL, optional key/value results, tags, date, and **Featured on Home 3D Gallery**. Reels and long-form edits can be embedded from YouTube, Vimeo, Instagram, or a public Google Drive link. Vercel limits direct video uploads, so hosted links are recommended for larger videos. Oversized cover and gallery images are compressed in the browser before upload. Vercel deployments need the Supabase storage settings above; local filesystem uploads are for development only.
 3. Use the star, up/down reorder, edit, preview, and delete controls to curate your showcase.
 4. Remove or uncheck **"Label as Sample project"** on real client work.
 5. Check the **Enquiries** tab to review saved contact submissions.

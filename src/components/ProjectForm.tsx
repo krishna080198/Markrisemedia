@@ -449,14 +449,14 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
       {/* Video URL or Upload */}
       <div>
         <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#929292]">
-          Video Upload or YouTube / Instagram / Drive Link (Optional)
+          Reel or Film (Optional)
         </label>
         <div className="flex flex-col gap-3 sm:flex-row">
           <input
             type="text"
             value={videoUrl}
             onChange={(e) => setVideoUrl(e.target.value)}
-            placeholder="https://youtube.com/... or https://instagram.com/reel/... or Drive link"
+            placeholder="Paste a YouTube, Vimeo, Instagram, or public Drive link"
             className="flex-1 rounded-xl border border-white/15 bg-[#0F0E0F] px-4 py-3 text-sm text-white focus:border-[#E8272A] focus:outline-none"
           />
           <input
@@ -482,6 +482,10 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
             Upload Video
           </button>
         </div>
+        <p className="mt-2 text-xs leading-relaxed text-[#929292]">
+          For long-form edits, paste a YouTube, Vimeo, or public Drive link.
+          Vercel limits direct video uploads, so hosted links are more reliable.
+        </p>
       </div>
 
       {/* Results Key/Value Pairs */}

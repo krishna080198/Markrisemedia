@@ -1,6 +1,7 @@
 export type ProjectCategory =
   | "Ad Campaign"
   | "Reel/Edit"
+  | "Long-form Film"
   | "Digital Design";
 
 export interface ProjectResult {
@@ -39,6 +40,7 @@ export interface ContactLead {
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
   "Ad Campaign",
   "Reel/Edit",
+  "Long-form Film",
   "Digital Design",
 ];
 
@@ -46,5 +48,6 @@ export const CATEGORY_FILTER_LABELS: Record<"All" | ProjectCategory, string> = {
   All: "All Work",
   "Ad Campaign": "Ad Campaigns",
   "Reel/Edit": "Reels & Edits",
+  "Long-form Film": "Films & Long-form",
   "Digital Design": "Digital Designs",
 };
