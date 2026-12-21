@@ -44,7 +44,7 @@ export function Footer() {
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-transform hover:scale-105"
+                className="cta-interactive inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp Us

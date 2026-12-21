@@ -126,7 +126,7 @@ export function HomeClient({ featuredProjects }: HomeClientProps) {
                 e.preventDefault();
                 navigateWithTransition("/contact");
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_36px_rgba(232,39,42,0.45)] transition-transform duration-300 hover:scale-105"
+              className="cta-interactive inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_36px_rgba(232,39,42,0.45)]"
             >
               <Sparkles className="h-4 w-4" />
               Get a free ad audit
@@ -137,7 +137,7 @@ export function HomeClient({ featuredProjects }: HomeClientProps) {
                 e.preventDefault();
                 navigateWithTransition("/work");
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0F0E0F]/60 px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md transition-colors hover:border-[#E8272A] hover:bg-[#5A1013]/35"
+              className="cta-interactive inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0F0E0F]/60 px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md hover:border-[#E8272A] hover:bg-[#5A1013]/35"
             >
               See our work
               <ArrowUpRight className="h-4 w-4 text-[#E8272A]" />

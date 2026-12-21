@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -22,12 +22,85 @@ interface WorkDetailClientProps {
   nextProject: Project | null;
 }
 
+function AnimatedResultValue({
+  value,
+  animate,
+  reducedMotion,
+}: {
+  value: string;
+  animate: boolean;
+  reducedMotion: boolean;
+}) {
+  const resultRef = useRef<HTMLElement>(null);
+  const [displayValue, setDisplayValue] = useState(value);
+
+  useEffect(() => {
+    const match =
+      animate && !reducedMotion
+        ? value.match(/^([^0-9]*)([\d,]+(?:\.\d+)?)(.*)$/)
+        : null;
+    if (!match) {
+      setDisplayValue(value);
+      return;
+    }
+
+    const target = Number(match[2].replace(/,/g, ""));
+    if (!Number.isFinite(target) || target === 0) {
+      setDisplayValue(value);
+      return;
+    }
+
+    const decimals = Math.min((match[2].split(".")[1] || "").length, 20);
+    let frame = 0;
+    let observer: IntersectionObserver | null = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer?.disconnect();
+        observer = null;
+
+        const start = performance.now();
+        const update = (now: number) => {
+          const progress = Math.min((now - start) / 900, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const formatted = new Intl.NumberFormat("en-US", {
+            useGrouping: match[2].includes(","),
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+          }).format(target * eased);
+          setDisplayValue(`${match[1]}${formatted}${match[3]}`);
+
+          if (progress < 1) frame = requestAnimationFrame(update);
+        };
+
+        setDisplayValue(`${match[1]}0${match[3]}`);
+        frame = requestAnimationFrame(update);
+      },
+      { threshold: 0.6 }
+    );
+
+    if (resultRef.current) observer.observe(resultRef.current);
+    return () => {
+      observer?.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [animate, reducedMotion, value]);
+
+  return (
+    <dd
+      ref={resultRef}
+      className="font-display text-xl text-white"
+    >
+      {displayValue}
+    </dd>
+  );
+}
+
 export function WorkDetailClient({
   project,
   prevProject,
   nextProject,
 }: WorkDetailClientProps) {
-  const { navigateWithTransition } = useGlobal();
+  const { navigateWithTransition, reducedMotion } = useGlobal();
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const video = parseVideoUrl(project.videoUrl);
   const galleryItems =
@@ -172,9 +245,11 @@ export function WorkDetailClient({
                       <dt className="text-xs uppercase tracking-[0.18em] text-[#929292]">
                         {r.label}
                       </dt>
-                      <dd className="font-display text-xl text-white">
-                        {r.value}
-                      </dd>
+                      <AnimatedResultValue
+                        value={r.value}
+                        animate={!project.isSample}
+                        reducedMotion={reducedMotion}
+                      />
                     </div>
                   ))}
                 </dl>
@@ -187,7 +262,7 @@ export function WorkDetailClient({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-transform hover:scale-[1.02]"
+              className="cta-interactive flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white"
             >
               <Sparkles className="h-4 w-4" />
               Request Something Similar
@@ -201,20 +276,27 @@ export function WorkDetailClient({
             <h2 className="font-display text-3xl text-white">Gallery</h2>
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
               {galleryItems.map((img, i) => (
-                <button
+                <motion.button
                   key={`${img}-${i}`}
                   type="button"
                   onClick={() => setLightboxImg(img)}
                   data-cursor="view"
-                  className="overflow-hidden rounded-2xl border border-white/15 bg-[#0F0E0F] transition-colors hover:border-[#E8272A]"
+                  initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: reducedMotion ? 0 : 0.4,
+                    delay: reducedMotion ? 0 : Math.min(i, 3) * 0.07,
+                  }}
+                  className="group overflow-hidden rounded-2xl border border-white/15 bg-[#0F0E0F] transition-colors hover:border-[#E8272A]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={img}
                     alt={`${project.title} gallery ${i + 1}`}
-                    className="aspect-video w-full object-cover transition-transform duration-500 hover:scale-105"
+                    className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                </button>
+                </motion.button>
               ))}
             </div>
           </section>

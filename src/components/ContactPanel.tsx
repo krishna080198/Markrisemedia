@@ -100,7 +100,7 @@ export function ContactPanel({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white"
+              className="cta-interactive inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white"
             >
               <MessageCircle className="h-4 w-4" />
               Open WhatsApp
@@ -209,14 +209,14 @@ export function ContactPanel({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_32px_rgba(232,39,42,0.4)] transition-transform hover:scale-[1.02] disabled:opacity-60"
+              className="cta-interactive inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_32px_rgba(232,39,42,0.4)] disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
               {submitting ? "Sending..." : "Send via WhatsApp"}
             </button>
             <a
               href={BRAND.phoneHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-[#0F0E0F]/80 px-6 py-4 text-xs font-semibold tracking-wider text-white transition-colors hover:border-[#E8272A]"
+              className="cta-interactive inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-[#0F0E0F]/80 px-6 py-4 text-xs font-semibold tracking-wider text-white hover:border-[#E8272A]"
             >
               <Phone className="h-4 w-4 text-[#E8272A]" />
               Call {BRAND.phoneDisplay}

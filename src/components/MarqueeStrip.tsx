@@ -32,7 +32,8 @@ export function MarqueeStrip({
           {repeated.map((item, idx) => (
             <span
               key={`${item}-${idx}`}
-              className="mx-6 inline-flex items-center gap-6 font-display text-2xl tracking-[0.06em] sm:text-4xl"
+              className="marquee-item-reveal mx-6 inline-flex items-center gap-6 font-display text-2xl tracking-[0.06em] sm:text-4xl"
+              style={{ animationDelay: `${(idx % items.length) * 60}ms` }}
             >
               <span>{item}</span>
               <span

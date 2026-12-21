@@ -11,7 +11,7 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Markrise Media on WhatsApp"
-      className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-[85] inline-flex h-12 w-12 items-center justify-center gap-2.5 rounded-full border border-[#E8272A]/60 bg-[#0F0E0F]/90 text-white shadow-[0_0_28px_rgba(232,39,42,0.35)] backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-[#E8272A] hover:bg-[#E8272A] sm:h-auto sm:w-auto sm:px-4 sm:py-3"
+      className="cta-interactive group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-[85] inline-flex h-12 w-12 items-center justify-center gap-2.5 rounded-full border border-[#E8272A]/60 bg-[#0F0E0F]/90 text-white shadow-[0_0_28px_rgba(232,39,42,0.35)] backdrop-blur-xl hover:border-[#E8272A] hover:bg-[#E8272A] sm:h-auto sm:w-auto sm:px-4 sm:py-3"
     >
       <span className="relative flex h-3 w-3 shrink-0">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E8272A] opacity-75 group-hover:bg-white" />

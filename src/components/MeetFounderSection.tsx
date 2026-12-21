@@ -206,7 +206,7 @@ export function MeetFounderSection({ id = "founder" }: { id?: string }) {
                   href={FOUNDER_LINKEDIN}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_28px_rgba(232,39,42,0.4)] transition-transform hover:scale-105"
+                  className="cta-interactive inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_28px_rgba(232,39,42,0.4)]"
                 >
                   <svg
                     viewBox="0 0 24 24"

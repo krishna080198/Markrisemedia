@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import {
   CATEGORY_FILTER_LABELS,
@@ -18,7 +19,7 @@ const FILTERS: ("All" | ProjectCategory)[] = [
 ];
 
 export function WorkClient({ projects }: { projects: Project[] }) {
-  const { navigateWithTransition } = useGlobal();
+  const { navigateWithTransition, reducedMotion } = useGlobal();
   const [filter, setFilter] = useState<"All" | ProjectCategory>("All");
 
   const filtered = useMemo(() => {
@@ -74,60 +75,76 @@ export function WorkClient({ projects }: { projects: Project[] }) {
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project) => (
-            <article
-              key={project.id}
-              className="overflow-hidden rounded-2xl border border-white/15 bg-[#0F0E0F]"
-            >
-              <a
-                href={`/work/${project.slug}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  navigateWithTransition(`/work/${project.slug}`);
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project, index) => (
+              <motion.article
+                key={project.id}
+                layout
+                initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.45,
+                  delay: reducedMotion ? 0 : Math.min(index, 4) * 0.07,
                 }}
+                exit={reducedMotion ? undefined : { opacity: 0, scale: 0.98 }}
+                className="group overflow-hidden rounded-2xl border border-white/15 bg-[#0F0E0F] transition-[border-color,box-shadow] duration-300 hover:border-[#E8272A]/50 hover:shadow-[0_0_28px_rgba(232,39,42,0.14)]"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#0F0E0F]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={project.coverImage}
-                    alt={project.title}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em]">
-                    <span className="text-[#E8272A]">{project.category}</span>
-                    {project.isSample && (
-                      <span className="rounded-full border border-[#E8272A]/50 bg-[#5A1013]/40 px-2 py-0.5 text-white">
-                        Concept
-                      </span>
+                <a
+                  href={`/work/${project.slug}`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    navigateWithTransition(`/work/${project.slug}`);
+                  }}
+                  className="block h-full"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F0E0F]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.coverImage}
+                      alt={project.title}
+                      className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F0E0F]/70 via-[#0F0E0F]/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em]">
+                      <span className="text-[#E8272A]">{project.category}</span>
+                      {project.isSample && (
+                        <span className="rounded-full border border-[#E8272A]/50 bg-[#5A1013]/40 px-2 py-0.5 text-white">
+                          Concept
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-2 flex items-start justify-between gap-4">
+                      <h2 className="font-display text-2xl text-white sm:text-3xl">
+                        {project.title}
+                      </h2>
+                      <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-[#929292] transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#E8272A]" />
+                    </div>
+                    <p className="mt-2 line-clamp-2 text-sm font-light text-[#929292]">
+                      {project.shortDescription}
+                    </p>
+                    {project.tags.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {project.tags.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full border border-white/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-[#929292]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     )}
                   </div>
-                  <div className="mt-2 flex items-start justify-between gap-4">
-                    <h2 className="font-display text-2xl text-white sm:text-3xl">
-                      {project.title}
-                    </h2>
-                    <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-[#929292]" />
-                  </div>
-                  <p className="mt-2 line-clamp-2 text-sm font-light text-[#929292]">
-                    {project.shortDescription}
-                  </p>
-                  {project.tags.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {project.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-white/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-[#929292]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </a>
-            </article>
-          ))}
+                </a>
+              </motion.article>
+            ))}
+          </AnimatePresence>
         </div>
 
         {filtered.length === 0 && (

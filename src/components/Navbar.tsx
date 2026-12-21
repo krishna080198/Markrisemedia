@@ -109,7 +109,7 @@ export function Navbar() {
             <a
               href="/contact"
               onClick={(e) => handleLink(e, "/contact")}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow-[0_0_24px_rgba(232,39,42,0.35)] transition-transform duration-300 hover:scale-105"
+              className="cta-interactive inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow-[0_0_24px_rgba(232,39,42,0.35)]"
             >
               Free Ad Audit
               <ArrowUpRight className="h-3.5 w-3.5" />

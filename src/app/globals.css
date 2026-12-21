@@ -221,9 +221,46 @@ video {
   animation: marquee-scroll 30s linear infinite reverse;
 }
 
+.marquee-item-reveal {
+  animation: marquee-item-reveal 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes marquee-item-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.4em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .marquee-paused:hover .animate-marquee,
 .marquee-paused:hover .animate-marquee-reverse {
   animation-play-state: paused;
+}
+
+.cta-interactive {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    filter 220ms ease,
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(232, 39, 42, 0.3);
+    filter: brightness(1.05);
+  }
+}
+
+.cta-interactive:active {
+  transform: scale(0.98);
 }
 
 /* 3D Flip Card Helpers */
@@ -268,8 +305,24 @@ video {
 /* Reduced motion fallback */
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-marquee-reverse {
+  .animate-marquee-reverse,
+  .animate-arc-breathe,
+  .animate-ping {
     animation: none !important;
+  }
+
+  .marquee-item-reveal {
+    animation: none !important;
+  }
+
+  .cta-interactive {
+    transition: none !important;
+  }
+
+  .cta-interactive:hover,
+  .cta-interactive:active {
+    transform: none;
+    filter: none;
   }
 
   * {

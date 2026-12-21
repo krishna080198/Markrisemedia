@@ -84,14 +84,14 @@ export function ServicesClient() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-transform hover:scale-105"
+                      className="cta-interactive inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white"
                     >
                       <Sparkles className="h-4 w-4" />
                       Enquire on WhatsApp
                     </a>
                     <a
                       href="/contact"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:border-[#E8272A]"
+                      className="cta-interactive inline-flex items-center gap-1.5 rounded-full border border-white/20 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white hover:border-[#E8272A]"
                     >
                       Free Audit
                       <ArrowUpRight className="h-4 w-4 text-[#E8272A]" />

@@ -252,7 +252,7 @@ export function AboutClient() {
               e.preventDefault();
               navigateWithTransition("/contact");
             }}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-transform hover:scale-105"
+            className="cta-interactive inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white"
           >
             Book Free Audit
             <ArrowUpRight className="h-4 w-4" />
