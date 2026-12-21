@@ -17,7 +17,7 @@ const ALLOWED_VIDEO_TYPES = new Set([
   "video/webm",
   "video/quicktime",
 ]);
-const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const MAX_VIDEO_BYTES = 60 * 1024 * 1024;
 
 export async function POST(request: NextRequest) {
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
 
     if (isImage && file.size > MAX_IMAGE_BYTES) {
       return NextResponse.json(
-        { error: "Image must be 4 MB or smaller after optimization." },
+        { error: "Image must be 3 MB or smaller after optimization." },
         { status: 400 }
       );
     }

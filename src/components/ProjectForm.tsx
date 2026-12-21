@@ -12,19 +12,19 @@ import {
   VideoPlatform,
 } from "@/types/project";
 
-const MAX_IMAGE_UPLOAD_BYTES = 4 * 1024 * 1024;
+const MAX_IMAGE_UPLOAD_BYTES = 3 * 1024 * 1024;
 
 async function prepareImageForUpload(file: File): Promise<File> {
   if (file.size <= MAX_IMAGE_UPLOAD_BYTES) return file;
   if (file.type === "image/gif") {
-    throw new Error("Animated GIFs must be 4 MB or smaller to upload.");
+    throw new Error("Animated GIFs must be 3 MB or smaller to upload.");
   }
 
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(file);
   } catch {
-    throw new Error("This image is too large to upload. Please use JPG, PNG, or WebP under 4 MB.");
+    throw new Error("This image is too large to process. Please use JPG, PNG, or WebP under 3 MB.");
   }
 
   const maxDimension = 1920;
@@ -52,7 +52,7 @@ async function prepareImageForUpload(file: File): Promise<File> {
     }
   }
 
-  throw new Error("Could not reduce this image below 4 MB. Please choose a smaller image.");
+  throw new Error("Could not reduce this image below 3 MB. Please choose a smaller image.");
 }
 
 interface ProjectFormProps {
@@ -141,7 +141,9 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
       throw new Error(
         data?.error ||
           (res.status === 413
-            ? "Upload is too large for the server. Please choose a smaller image."
+            ? file.type.startsWith("image/")
+              ? "Image upload exceeded the server limit. Try an image under 3 MB; larger images are compressed automatically."
+              : "This video exceeds the server upload limit. Use a public MP4/WebM URL from Supabase Storage, YouTube, or Vimeo instead."
             : "Upload failed.")
       );
     }
@@ -470,7 +472,7 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
             <Upload className="h-6 w-6 text-[#E8272A]" />
           )}
           <p className="mt-2 text-xs text-white/85">
-            Drop cover image here or click to browse (large images auto-compress)
+            Drop cover image here or click to browse (large images auto-compress to 3 MB)
           </p>
         </div>
         <input

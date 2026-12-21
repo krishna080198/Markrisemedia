@@ -95,7 +95,7 @@ If you already created the `projects` table, run [`supabase/migrations/202612210
 
 ## Managing Portfolio Items (`/admin`)
 1. Open `/admin` and enter your `ADMIN_PASSWORD`.
-2. Click **Add Project** to fill in the project details, cover/gallery images, results, and tags. Add multiple videos with titles, platform, aspect ratio, duration, and optional uploaded/custom thumbnails. You can also add SEO/social-sharing overrides and an optional client testimonial. Vercel limits direct video uploads, so hosted links are recommended for larger videos.
+2. Click **Add Project** to fill in the project details, cover/gallery images, results, and tags. Images are optimized to 3 MB before upload to stay below serverless request limits. Add multiple videos with titles, platform, aspect ratio, duration, and optional uploaded/custom thumbnails. You can also add SEO/social-sharing overrides and an optional client testimonial. Vercel limits direct video uploads, so hosted links are recommended for larger videos.
 3. Use **Preview** in the editor to check desktop and mobile layouts. Turn on **Publish on website** to make the project public; drafts remain visible only in the authenticated Admin dashboard. Public project pages, listings, and the sitemap include published projects only.
 4. Mark up to three projects per category as **Featured on Home**; the first three by Admin order appear in that category's own homepage section. Add a public MP4/WebM, YouTube, or Vimeo link for reliable muted autoplay on featured video cards. Instagram and Drive embeds are attempted, but may require a tap due to browser/platform restrictions.
 5. Use the star, up/down reorder, edit, and delete controls to curate your showcase.
