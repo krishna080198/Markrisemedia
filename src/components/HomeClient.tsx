@@ -129,7 +129,7 @@ export function HomeClient({ featuredProjects }: HomeClientProps) {
               className="cta-interactive inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_36px_rgba(232,39,42,0.45)]"
             >
               <Sparkles className="h-4 w-4" />
-              Get a free ad audit
+              Get a free digital presence audit
             </a>
             <Link
               href="/work"
@@ -230,7 +230,7 @@ export function HomeClient({ featuredProjects }: HomeClientProps) {
             </p>
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {[
-                { label: "Free Audit", note: "Before you spend" },
+                { label: "Free Presence Audit", note: "A complete digital review" },
                 { label: "In-House", note: "Shoot, edit, design" },
                 { label: "Weekly Tuning", note: "Real enquiry focus" },
               ].map((stat) => (
@@ -378,7 +378,7 @@ export function HomeClient({ featuredProjects }: HomeClientProps) {
             <p className="mt-4 text-sm font-light leading-relaxed text-[#929292] sm:text-base">
               We partner with ambitious local brands across{" "}
               <strong className="font-semibold text-white">{BRAND.location}</strong>.
-              Start with a completely free page &amp; ad account audit.
+              Start with a free audit of your website, social media, content, and marketing.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">

@@ -111,7 +111,7 @@ export function Navbar() {
               onClick={(e) => handleLink(e, "/contact")}
               className="cta-interactive inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow-[0_0_24px_rgba(232,39,42,0.35)]"
             >
-              Free Ad Audit
+              Free Digital Presence Audit
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -172,7 +172,7 @@ export function Navbar() {
                 onClick={(e) => handleLink(e, "/contact")}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#5A1013] to-[#E8272A] px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white"
               >
-                Get Free Ad Audit
+                Get a Free Digital Presence Audit
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a

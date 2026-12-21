@@ -7,7 +7,7 @@ import { ContactPanel } from "@/components/ContactPanel";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Claim your free ad account audit or reach Markrise Media on WhatsApp / phone +91 79833 84797. Serving Noida, Delhi & NCR.",
+    "Get a free audit of your business's digital presence—from its website and social media to content and marketing. Contact Markrise Media in Noida, Delhi & NCR.",
 };
 
 export default function ContactPage() {
@@ -24,8 +24,8 @@ export default function ContactPage() {
             </h1>
             <p className="mt-5 max-w-md text-base font-light leading-relaxed text-[#929292]">
               Ready to replace empty likes with real enquiries? Tell us about
-              your business and we&apos;ll start with a complimentary page and
-              ad account audit.
+              your business and we&apos;ll start with a complimentary audit of
+              your website, social media, content, and marketing.
             </p>
 
             <div className="mt-8 space-y-4">
@@ -85,8 +85,8 @@ export default function ContactPage() {
               <div className="flex items-center gap-2.5 text-xs text-[#929292]">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[#E8272A]" />
                 <span>
-                  No obligation. Every new brand qualifies for a free ad account
-                  audit.
+                  No obligation. Every new brand qualifies for a free digital
+                  presence audit.
                 </span>
               </div>
             </div>

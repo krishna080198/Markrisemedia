@@ -19,7 +19,7 @@ export const BRAND = {
 
 export function buildWhatsAppUrl(message?: string): string {
   const defaultMsg =
-    "Hi Markrise Media! I'd like to claim a free ad account audit and discuss growing my brand.";
+    "Hi Markrise Media! I'd like a free audit of my business's digital presence—website, social media, content, and marketing—and discuss growing my brand.";
   const text = encodeURIComponent(message ?? defaultMsg);
   return `https://wa.me/${BRAND.whatsappNumber}?text=${text}`;
 }
@@ -42,7 +42,7 @@ export const MARQUEE_ITEMS_TOP = [
 
 export const MARQUEE_ITEMS_BOTTOM = [
   "MARK YOUR PRESENCE. RISE ABOVE THE NOISE.",
-  "FREE AD AUDIT",
+  "FREE DIGITAL PRESENCE AUDIT",
   "DELHI NCR",
   "BUILT FOR ENQUIRIES",
   "IN-HOUSE PRODUCTION",
@@ -69,9 +69,9 @@ export const SERVICES: ServiceItem[] = [
     summary:
       "Meta (Facebook & Instagram) and Google ads built around enquiries and leads—not vanity reach.",
     description:
-      "We architect full-funnel paid campaigns engineered to fill your phone and WhatsApp with qualified enquiries. Every new brand receives a complimentary ad account audit before spending a single rupee.",
+      "We architect full-funnel paid campaigns engineered to fill your phone and WhatsApp with qualified enquiries. Every new brand receives a complimentary digital presence audit, including ad accounts, landing pages, and conversion paths.",
     deliverables: [
-      "Free Ad Account Audit",
+      "Digital Presence & Ad Account Audit",
       "Meta (FB & IG) Lead Campaigns",
       "Google Search & Local Intent Ads",
       "Weekly Creative & Conversion Optimization",
@@ -214,7 +214,7 @@ export const LOCAL_INDUSTRIES = [
 ] as const;
 
 export const CONTACT_SERVICE_OPTIONS = [
-  "Free ad account audit",
+  "Free digital presence audit",
   "Ad campaigns",
   "Reels & video editing",
   "Digital designs",
@@ -229,7 +229,7 @@ export const STUDIO_ROLES = [
     label: "PAID MEDIA DESK",
     frontNote: "Turning ad spend into measurable WhatsApp & call enquiries.",
     backDetails:
-      "Handles free ad account audits, Meta & Google campaign architecture, hyper-local NCR radius targeting, and weekly conversion tuning.",
+      "Reviews websites, social channels, content, and paid media, alongside Meta & Google campaign architecture and weekly conversion tuning.",
   },
   {
     role: "Film & Post-Production",

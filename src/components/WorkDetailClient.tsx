@@ -96,19 +96,19 @@ function AnimatedResultValue({
   );
 }
 
-function AdditionalProjectVideo({
+function VideoChoiceCard({
   video,
   index,
   projectTitle,
   fallbackThumbnail,
+  onSelect,
 }: {
   video: ProjectVideo;
   index: number;
   projectTitle: string;
   fallbackThumbnail: string;
+  onSelect: () => void;
 }) {
-  const [playing, setPlaying] = useState(false);
-  const parsed = parseVideoUrl(video.url);
   const aspectClass =
     video.aspectRatio === "9:16"
       ? "aspect-[9/16]"
@@ -116,75 +116,209 @@ function AdditionalProjectVideo({
         ? "aspect-square"
         : "aspect-video";
   const thumbnail = video.thumbnail || fallbackThumbnail;
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-label={`Play ${video.title || `${projectTitle} video ${index + 1}`}`}
+      className="group mx-auto block w-full max-w-[220px] overflow-hidden rounded-2xl border border-white/15 bg-[#0F0E0F] text-left transition-[border-color,opacity] hover:border-[#E8272A] md:opacity-70 md:hover:opacity-100"
+    >
+      <div className={`relative w-full bg-black ${aspectClass}`}>
+        {thumbnail ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={thumbnail} alt="" className="h-full w-full object-cover" />
+        ) : (
+          <div className="h-full w-full bg-gradient-to-br from-[#5A1013] to-[#191819]" />
+        )}
+        <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/45">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8272A] text-white">
+            <Play className="ml-0.5 h-4 w-4 fill-current" />
+          </span>
+        </span>
+      </div>
+      <span className="block truncate px-3 py-2 font-display text-sm text-white">
+        {video.title || `Video ${index + 1}`}
+      </span>
+    </button>
+  );
+}
+
+function ProjectVideoShowcase({
+  videos,
+  projectTitle,
+  fallbackThumbnail,
+}: {
+  videos: ProjectVideo[];
+  projectTitle: string;
+  fallbackThumbnail: string;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const activeVideo = videos[activeIndex];
+  const parsed = parseVideoUrl(activeVideo.url);
+  const thumbnail = activeVideo.thumbnail || fallbackThumbnail;
+  const aspectClass =
+    activeVideo.aspectRatio === "9:16"
+      ? "aspect-[9/16]"
+      : activeVideo.aspectRatio === "1:1"
+        ? "aspect-square"
+        : "aspect-video";
+  const leftIndex =
+    videos.length > 2
+      ? (activeIndex - 1 + videos.length) % videos.length
+      : videos.length === 2 && activeIndex === 1
+        ? 0
+        : null;
+  const rightIndex =
+    videos.length > 2
+      ? (activeIndex + 1) % videos.length
+      : videos.length === 2 && activeIndex === 0
+        ? 1
+        : null;
   const iframeUrl = parsed?.embedUrl
     ? `${parsed.embedUrl}${parsed.embedUrl.includes("?") ? "&" : "?"}autoplay=1`
     : null;
+  const selectVideo = (index: number) => {
+    setActiveIndex(index);
+    setPlaying(true);
+  };
+  const sideVideos = [leftIndex, rightIndex].filter(
+    (index): index is number => index !== null
+  );
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-white/15 bg-[#0F0E0F]">
-      <div className={`relative w-full bg-black ${aspectClass}`}>
-        {playing && parsed?.kind === "direct" && parsed.embedUrl ? (
-          <video
-            src={parsed.embedUrl}
-            controls
-            autoPlay
-            playsInline
-            poster={thumbnail}
-            className="h-full w-full object-contain"
-          />
-        ) : playing && iframeUrl ? (
-          <iframe
-            src={iframeUrl}
-            title={video.title || `${projectTitle} video ${index + 1}`}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            className="h-full w-full"
-          />
-        ) : parsed?.embedUrl ? (
-          <button
-            type="button"
-            onClick={() => setPlaying(true)}
-            aria-label={`Play ${video.title || `video ${index + 1}`}`}
-            className="group relative h-full w-full"
+    <section className="mt-12">
+      <div
+        className={`grid items-center gap-4 md:gap-6 ${
+          videos.length > 1
+            ? "md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)_minmax(0,0.8fr)]"
+            : "md:grid-cols-1"
+        }`}
+      >
+        {videos.length > 1 ? (
+          <div className="hidden md:block">
+            {leftIndex !== null ? (
+              <VideoChoiceCard
+                video={videos[leftIndex]}
+                index={leftIndex}
+                projectTitle={projectTitle}
+                fallbackThumbnail={fallbackThumbnail}
+                onSelect={() => selectVideo(leftIndex)}
+              />
+            ) : null}
+          </div>
+        ) : null}
+
+        <div className="min-w-0">
+          <div
+            className={`relative mx-auto w-full overflow-hidden rounded-3xl border border-white/15 bg-black shadow-[0_30px_80px_rgba(90,16,19,0.35)] ${
+              activeVideo.aspectRatio === "9:16"
+                ? "max-w-[315px]"
+                : activeVideo.aspectRatio === "1:1"
+                  ? "max-w-[640px]"
+                  : ""
+            } ${aspectClass}`}
           >
-            {thumbnail ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={thumbnail} alt="" className="h-full w-full object-cover" />
+            {playing && parsed?.kind === "direct" && parsed.embedUrl ? (
+              <video
+                src={parsed.embedUrl}
+                controls
+                autoPlay
+                playsInline
+                poster={thumbnail}
+                className="h-full w-full object-contain"
+              />
+            ) : playing && iframeUrl ? (
+              <iframe
+                src={iframeUrl}
+                title={activeVideo.title || projectTitle}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="h-full w-full"
+              />
+            ) : parsed?.embedUrl ? (
+              <button
+                type="button"
+                onClick={() => setPlaying(true)}
+                aria-label={`Play ${activeVideo.title || projectTitle}`}
+                className="group relative h-full w-full"
+              >
+                {thumbnail ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={thumbnail} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <div className="h-full w-full bg-gradient-to-br from-[#5A1013] to-[#191819]" />
+                )}
+                <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/45">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E8272A] text-white">
+                    <Play className="ml-1 h-5 w-5 fill-current" />
+                  </span>
+                </span>
+              </button>
             ) : (
-              <div className="h-full w-full bg-gradient-to-br from-[#5A1013] to-[#191819]" />
+              <a
+                href={parsed?.originalUrl || activeVideo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative flex h-full w-full items-center justify-center"
+              >
+                {thumbnail && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={thumbnail}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover opacity-70"
+                  />
+                )}
+                <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#E8272A] text-white">
+                  <ExternalLink className="h-5 w-5" />
+                </span>
+              </a>
             )}
-            <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/45">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E8272A] text-white">
-                <Play className="ml-1 h-5 w-5 fill-current" />
-              </span>
-            </span>
-          </button>
-        ) : (
-          <a
-            href={parsed?.originalUrl || video.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative flex h-full w-full items-center justify-center"
-          >
-            {thumbnail && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={thumbnail} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
+          </div>
+          <div className="mt-3 text-center">
+            <h2 className="font-display text-xl text-white">
+              {activeVideo.title || `Video ${activeIndex + 1}`}
+            </h2>
+            {activeVideo.duration && (
+              <p className="mt-1 text-xs text-[#929292]">
+                Duration: {activeVideo.duration}
+              </p>
             )}
-            <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#E8272A] text-white">
-              <ExternalLink className="h-5 w-5" />
-            </span>
-          </a>
-        )}
+          </div>
+        </div>
+
+        {videos.length > 1 ? (
+          <div className="hidden md:block">
+            {rightIndex !== null ? (
+              <VideoChoiceCard
+                video={videos[rightIndex]}
+                index={rightIndex}
+                projectTitle={projectTitle}
+                fallbackThumbnail={fallbackThumbnail}
+                onSelect={() => selectVideo(rightIndex)}
+              />
+            ) : null}
+          </div>
+        ) : null}
       </div>
-      <div className="px-3 py-3">
-        <h3 className="font-display text-xl text-white">
-          {video.title || `Video ${index + 1}`}
-        </h3>
-        {video.duration && (
-          <p className="mt-1 text-xs text-[#929292]">Duration: {video.duration}</p>
-        )}
-      </div>
-    </article>
+
+      {sideVideos.length > 0 && (
+        <div className="mt-4 flex gap-3 overflow-x-auto pb-2 md:hidden">
+          {sideVideos.map((index) => (
+            <VideoChoiceCard
+              key={`${videos[index].url}-${index}`}
+              video={videos[index]}
+              index={index}
+              projectTitle={projectTitle}
+              fallbackThumbnail={fallbackThumbnail}
+              onSelect={() => selectVideo(index)}
+            />
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -195,9 +329,10 @@ export function WorkDetailClient({
 }: WorkDetailClientProps) {
   const { navigateWithTransition, reducedMotion } = useGlobal();
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const storedVideos = project.videos?.filter((item) => item.url.trim()) ?? [];
   const projectVideos: ProjectVideo[] =
-    project.videos?.length
-      ? project.videos
+    storedVideos.length > 0
+      ? storedVideos
       : project.videoUrl
         ? [{
             title: "Featured video",
@@ -256,16 +391,11 @@ export function WorkDetailClient({
 
         {/* Hero Media */}
         {primaryVideo ? (
-          <div className={`mt-12 ${
-            primaryVideo.aspectRatio === "9:16" ? "mx-auto max-w-[315px]" : ""
-          }`}>
-            <AdditionalProjectVideo
-              video={primaryVideo}
-              index={1}
-              projectTitle={project.title}
-              fallbackThumbnail={project.coverImage}
-            />
-          </div>
+          <ProjectVideoShowcase
+            videos={projectVideos}
+            projectTitle={project.title}
+            fallbackThumbnail={project.coverImage}
+          />
         ) : (
           <div className="mt-12 overflow-hidden rounded-3xl border border-white/15 bg-[#0F0E0F] shadow-[0_30px_80px_rgba(90,16,19,0.35)]">
             <button
@@ -282,25 +412,6 @@ export function WorkDetailClient({
               />
             </button>
           </div>
-        )}
-
-        {projectVideos.length > 1 && (
-          <section className="mt-12">
-            <h2 className="font-display text-3xl text-white">
-              More videos from this project
-            </h2>
-            <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {projectVideos.slice(1).map((item, index) => (
-                <AdditionalProjectVideo
-                  key={`${item.url}-${index}`}
-                  video={item}
-                  index={index + 2}
-                  projectTitle={project.title}
-                  fallbackThumbnail={project.coverImage}
-                />
-              ))}
-            </div>
-          </section>
         )}
 
         {/* Meta + Description + Results */}

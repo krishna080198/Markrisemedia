@@ -25,9 +25,9 @@ export function ServicesClient() {
           className="font-display text-hero mt-3 text-white"
         />
         <p className="mt-6 max-w-2xl text-base font-light leading-relaxed text-[#929292]">
-          From free ad account audits to cinematic shoots and high-converting
-          design systems, every discipline lives in-house so your brand speaks
-          with one unmistakable voice.
+          From a free digital presence audit to cinematic shoots and
+          high-converting design systems, every discipline lives in-house so
+          your brand speaks with one unmistakable voice.
         </p>
       </section>
 

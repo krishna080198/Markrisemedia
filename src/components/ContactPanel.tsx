@@ -75,7 +75,7 @@ export function ContactPanel({
             Start a Conversation
           </p>
           <h3 className="mt-1 font-display text-3xl text-white sm:text-4xl">
-            Claim Your Free Ad Audit
+            Get a Free Digital Presence Audit
           </h3>
         </div>
         <span className="rounded-full border border-[#E8272A]/45 bg-[#5A1013]/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white">
