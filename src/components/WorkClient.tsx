@@ -110,7 +110,8 @@ export function WorkClient({ projects }: { projects: Project[] }) {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F0E0F]/70 via-[#0F0E0F]/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                     />
-                    {project.videoUrl && (
+                    {(project.videos?.some((video) => video.url.trim()) ||
+                      project.videoUrl) && (
                       <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#0F0E0F]/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
                         <Play className="h-3 w-3 fill-current text-[#E8272A]" />
                         Watch

@@ -1,7 +1,13 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
-import { Project, ProjectCategory } from "@/types/project";
+import {
+  Project,
+  ProjectCategory,
+  ProjectVideo,
+  VideoAspectRatio,
+  VideoPlatform,
+} from "@/types/project";
 import { getSupabaseServerClient } from "./supabase";
 
 const PROJECTS_FILE = path.join(process.cwd(), "content", "projects.json");
@@ -14,7 +20,59 @@ function slugify(input: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+export function normalizeProjectVideos(
+  value: unknown,
+  legacyVideoUrl = ""
+): ProjectVideo[] {
+  const mapped = Array.isArray(value)
+    ? value.flatMap((item) => {
+        if (!item || typeof item !== "object") return [];
+        const row = item as Record<string, unknown>;
+        if (typeof row.url !== "string" || !row.url.trim()) return [];
+        const aspectRatio: VideoAspectRatio =
+          row.aspectRatio === "9:16" || row.aspectRatio === "1:1"
+            ? row.aspectRatio
+            : "16:9";
+        const platforms: VideoPlatform[] = [
+          "Auto",
+          "YouTube",
+          "Vimeo",
+          "Instagram",
+          "Google Drive",
+          "Direct file",
+          "Other",
+        ];
+        const platform =
+          typeof row.platform === "string"
+            ? platforms.find((candidate) => candidate === row.platform) ?? "Auto"
+            : "Auto";
+        return [{
+          title: typeof row.title === "string" ? row.title : "",
+          url: row.url.trim(),
+          platform,
+          aspectRatio,
+          duration: typeof row.duration === "string" ? row.duration : "",
+          thumbnail: typeof row.thumbnail === "string" ? row.thumbnail : "",
+        }];
+      })
+    : [];
+  if (mapped.length > 0 || !legacyVideoUrl) return mapped;
+  return [
+    {
+      title: "Featured video",
+      url: legacyVideoUrl,
+      platform: "Auto",
+      aspectRatio: "16:9",
+      duration: "",
+      thumbnail: "",
+    },
+  ];
+}
+
 function mapSupabaseRow(row: Record<string, unknown>): Project {
+  const videoUrl = row.video_url ? String(row.video_url) : "";
+  const videos = normalizeProjectVideos(row.videos, videoUrl);
+  const testimonialQuote = String(row.testimonial_quote ?? "");
   return {
     id: String(row.id),
     title: String(row.title ?? ""),
@@ -25,15 +83,27 @@ function mapSupabaseRow(row: Record<string, unknown>): Project {
     fullDescription: String(row.full_description ?? row.fullDescription ?? ""),
     coverImage: String(row.cover_image ?? row.coverImage ?? ""),
     gallery: Array.isArray(row.gallery) ? (row.gallery as string[]) : [],
-    videoUrl: row.video_url ? String(row.video_url) : "",
+    videoUrl: videoUrl || videos[0]?.url || "",
+    videos,
     results: Array.isArray(row.results)
       ? (row.results as { label: string; value: string }[])
       : [],
     tags: Array.isArray(row.tags) ? (row.tags as string[]) : [],
     date: String(row.date ?? new Date().toISOString().slice(0, 10)),
     featured: Boolean(row.featured),
+    published: row.is_published !== false,
     isSample: Boolean(row.is_sample ?? row.isSample),
     order: Number(row.sort_order ?? row.order ?? 0),
+    seoTitle: String(row.seo_title ?? ""),
+    seoDescription: String(row.seo_description ?? ""),
+    socialImage: String(row.social_image ?? ""),
+    testimonial: testimonialQuote
+      ? {
+          quote: testimonialQuote,
+          author: String(row.testimonial_author ?? ""),
+          role: String(row.testimonial_role ?? ""),
+        }
+      : null,
   };
 }
 
@@ -48,13 +118,21 @@ function toSupabaseRow(p: Project) {
     full_description: p.fullDescription || null,
     cover_image: p.coverImage,
     gallery: p.gallery,
-    video_url: p.videoUrl || null,
+    video_url: p.videoUrl || p.videos?.[0]?.url || null,
+    videos: p.videos ?? [],
     results: p.results,
     tags: p.tags,
     date: p.date,
     featured: p.featured,
+    is_published: p.published ?? true,
     is_sample: Boolean(p.isSample),
     sort_order: p.order,
+    seo_title: p.seoTitle || null,
+    seo_description: p.seoDescription || null,
+    social_image: p.socialImage || null,
+    testimonial_quote: p.testimonial?.quote || null,
+    testimonial_author: p.testimonial?.author || null,
+    testimonial_role: p.testimonial?.role || null,
   };
 }
 
@@ -95,14 +173,19 @@ export async function getAllProjects(): Promise<Project[]> {
   return readLocalProjects();
 }
 
+export async function getPublishedProjects(): Promise<Project[]> {
+  const projects = await getAllProjects();
+  return projects.filter((project) => project.published !== false);
+}
+
 export async function getFeaturedProjects(): Promise<Project[]> {
-  const all = await getAllProjects();
+  const all = await getPublishedProjects();
   const featured = all.filter((p) => p.featured);
   return featured.length > 0 ? featured : all.slice(0, 6);
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
-  const all = await getAllProjects();
+  const all = await getPublishedProjects();
   return all.find((p) => p.slug === slug) ?? null;
 }
 
@@ -128,7 +211,8 @@ export async function createProject(
     fullDescription: input.fullDescription?.trim() || "",
     coverImage: input.coverImage.trim(),
     gallery: Array.isArray(input.gallery) ? input.gallery.filter(Boolean) : [],
-    videoUrl: input.videoUrl?.trim() || "",
+    videoUrl: input.videoUrl?.trim() || input.videos?.[0]?.url || "",
+    videos: normalizeProjectVideos(input.videos, input.videoUrl ?? ""),
     results: Array.isArray(input.results)
       ? input.results.filter((r) => r.label.trim() && r.value.trim())
       : [],
@@ -137,8 +221,19 @@ export async function createProject(
       : [],
     date: input.date || new Date().toISOString().slice(0, 10),
     featured: Boolean(input.featured),
+    published: input.published ?? false,
     isSample: Boolean(input.isSample),
     order: typeof input.order === "number" ? input.order : all.length + 1,
+    seoTitle: input.seoTitle?.trim() || "",
+    seoDescription: input.seoDescription?.trim() || "",
+    socialImage: input.socialImage?.trim() || "",
+    testimonial: input.testimonial?.quote.trim()
+      ? {
+          quote: input.testimonial.quote.trim(),
+          author: input.testimonial.author.trim(),
+          role: input.testimonial.role.trim(),
+        }
+      : null,
   };
 
   const supabase = getSupabaseServerClient();
@@ -173,6 +268,19 @@ export async function updateProject(
     ...patch,
     id: existing.id,
     slug: updatedSlug || existing.slug,
+    videos: Array.isArray(patch.videos)
+      ? normalizeProjectVideos(patch.videos)
+      : existing.videos ?? normalizeProjectVideos([], existing.videoUrl ?? ""),
+    videoUrl:
+      patch.videoUrl !== undefined
+        ? patch.videoUrl.trim()
+        : Array.isArray(patch.videos)
+          ? normalizeProjectVideos(patch.videos)[0]?.url ?? ""
+          : existing.videoUrl ?? "",
+    published:
+      typeof patch.published === "boolean"
+        ? patch.published
+        : existing.published !== false,
     gallery: Array.isArray(patch.gallery)
       ? patch.gallery.filter(Boolean)
       : existing.gallery,

@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { getAllProjects } from "@/lib/projects";
+import { getPublishedProjects } from "@/lib/projects";
 import { WorkClient } from "@/components/WorkClient";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +12,6 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const projects = await getAllProjects();
+  const projects = await getPublishedProjects();
   return <WorkClient projects={projects} />;
 }

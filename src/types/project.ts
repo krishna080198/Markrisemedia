@@ -9,6 +9,32 @@ export interface ProjectResult {
   value: string;
 }
 
+export type VideoPlatform =
+  | "Auto"
+  | "YouTube"
+  | "Vimeo"
+  | "Instagram"
+  | "Google Drive"
+  | "Direct file"
+  | "Other";
+
+export type VideoAspectRatio = "16:9" | "9:16" | "1:1";
+
+export interface ProjectVideo {
+  title: string;
+  url: string;
+  platform: VideoPlatform;
+  aspectRatio: VideoAspectRatio;
+  duration: string;
+  thumbnail: string;
+}
+
+export interface ProjectTestimonial {
+  quote: string;
+  author: string;
+  role: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -20,12 +46,18 @@ export interface Project {
   coverImage: string;
   gallery: string[];
   videoUrl?: string;
+  videos?: ProjectVideo[];
   results: ProjectResult[];
   tags: string[];
   date: string;
   featured: boolean;
+  published?: boolean;
   isSample?: boolean;
   order: number;
+  seoTitle?: string;
+  seoDescription?: string;
+  socialImage?: string;
+  testimonial?: ProjectTestimonial | null;
 }
 
 export interface ContactLead {

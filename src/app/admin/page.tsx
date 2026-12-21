@@ -338,6 +338,15 @@ export default function AdminPage() {
                         Sample project
                       </span>
                     )}
+                    <span
+                      className={`rounded-full border px-2 py-0.5 ${
+                        project.published === false
+                          ? "border-amber-400/40 text-amber-200"
+                          : "border-emerald-400/30 text-emerald-200"
+                      }`}
+                    >
+                      {project.published === false ? "Draft" : "Published"}
+                    </span>
                     <span className="text-[#929292]">{project.date}</span>
                   </div>
                   <h3 className="mt-1 truncate font-display text-2xl text-white">
@@ -381,15 +390,27 @@ export default function AdminPage() {
                   >
                     <ArrowDown className="h-4 w-4" />
                   </button>
-                  <a
-                    href={`/work/${project.slug}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Preview project"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white hover:border-[#E8272A]"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
+                  {project.published === false ? (
+                    <button
+                      type="button"
+                      onClick={() => setEditing(project)}
+                      aria-label="Open draft preview in editor"
+                      title="Open draft in editor to preview"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white hover:border-[#E8272A]"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </button>
+                  ) : (
+                    <a
+                      href={`/work/${project.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Preview project"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white hover:border-[#E8272A]"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={() => setEditing(project)}

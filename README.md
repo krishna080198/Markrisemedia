@@ -65,8 +65,16 @@ create table if not exists projects (
   tags jsonb default '[]'::jsonb,
   date text not null,
   featured boolean default false,
+  is_published boolean not null default true,
+  videos jsonb not null default '[]'::jsonb,
   is_sample boolean default false,
-  sort_order integer default 0
+  sort_order integer default 0,
+  seo_title text,
+  seo_description text,
+  social_image text,
+  testimonial_quote text,
+  testimonial_author text,
+  testimonial_role text
 );
 
 create table if not exists leads (
@@ -81,14 +89,17 @@ create table if not exists leads (
 
 3. Add `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `SUPABASE_STORAGE_BUCKET` to Vercel environment variables.
 
+If you already created the `projects` table, run [`supabase/migrations/20261221000000_add_project_admin_fields.sql`](./supabase/migrations/20261221000000_add_project_admin_fields.sql) in the Supabase SQL Editor. Existing projects stay published by default; new Admin entries are saved as drafts unless **Publish on website** is enabled.
+
 ---
 
 ## Managing Portfolio Items (`/admin`)
 1. Open `/admin` and enter your `ADMIN_PASSWORD`.
-2. Click **Add Project** to fill in title, slug, category (`Ad Campaign`, `Reel/Edit`, `Long-form Film`, `Digital Design`), optional client, descriptions, drag-and-drop cover & gallery images, a reel or film URL, optional key/value results, tags, date, and **Featured on Home 3D Gallery**. Reels and long-form edits can be embedded from YouTube, Vimeo, Instagram, or a public Google Drive link. Vercel limits direct video uploads, so hosted links are recommended for larger videos. Oversized cover and gallery images are compressed in the browser before upload. Vercel deployments need the Supabase storage settings above; local filesystem uploads are for development only.
-3. Use the star, up/down reorder, edit, preview, and delete controls to curate your showcase.
-4. Remove or uncheck **"Label as Sample project"** on real client work.
-5. Check the **Enquiries** tab to review saved contact submissions.
+2. Click **Add Project** to fill in the project details, cover/gallery images, results, and tags. Add multiple videos with titles, platform, aspect ratio, duration, and optional uploaded/custom thumbnails. You can also add SEO/social-sharing overrides and an optional client testimonial. Vercel limits direct video uploads, so hosted links are recommended for larger videos.
+3. Use **Preview** in the editor to check desktop and mobile layouts. Turn on **Publish on website** to make the project public; drafts remain visible only in the authenticated Admin dashboard. Public project pages, listings, and the sitemap include published projects only.
+4. Use the star, up/down reorder, edit, and delete controls to curate your showcase.
+5. Remove or uncheck **"Label as Sample project"** on real client work.
+6. Check the **Enquiries** tab to review saved contact submissions.
 
 ---
 

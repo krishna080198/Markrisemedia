@@ -1,13 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
-import { createProject, getAllProjects } from "@/lib/projects";
+import {
+  createProject,
+  getAllProjects,
+  getPublishedProjects,
+  normalizeProjectVideos,
+} from "@/lib/projects";
 import { PROJECT_CATEGORIES, ProjectCategory } from "@/types/project";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const projects = await getAllProjects();
+    const projects = (await isAdminAuthenticated())
+      ? await getAllProjects()
+      : await getPublishedProjects();
     return NextResponse.json({ projects });
   } catch (err) {
     return NextResponse.json(
@@ -53,11 +60,24 @@ export async function POST(request: NextRequest) {
       coverImage,
       gallery: Array.isArray(body.gallery) ? body.gallery.map(String) : [],
       videoUrl: body.videoUrl ? String(body.videoUrl) : "",
+      videos: normalizeProjectVideos(body.videos, String(body.videoUrl ?? "")),
       results: Array.isArray(body.results) ? body.results : [],
       tags: Array.isArray(body.tags) ? body.tags.map(String) : [],
       date: body.date ? String(body.date) : new Date().toISOString().slice(0, 10),
       featured: Boolean(body.featured),
+      published: body.published === true,
       isSample: Boolean(body.isSample),
+      seoTitle: String(body.seoTitle ?? ""),
+      seoDescription: String(body.seoDescription ?? ""),
+      socialImage: String(body.socialImage ?? ""),
+      testimonial:
+        body.testimonial && typeof body.testimonial === "object"
+          ? {
+              quote: String(body.testimonial.quote ?? ""),
+              author: String(body.testimonial.author ?? ""),
+              role: String(body.testimonial.role ?? ""),
+            }
+          : null,
     });
 
     return NextResponse.json({ project }, { status: 201 });

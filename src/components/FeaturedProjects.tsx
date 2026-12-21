@@ -20,7 +20,12 @@ function FeaturedMedia({
 }) {
   const mediaRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const video = parseVideoUrl(project.videoUrl);
+  const videoUrl =
+    project.videos?.find((item) => item.url.trim())?.url || project.videoUrl;
+  const videoThumbnail =
+    project.videos?.find((item) => item.url.trim())?.thumbnail ||
+    project.coverImage;
+  const video = parseVideoUrl(videoUrl);
   const canAutoplay =
     video?.kind === "direct" ||
     video?.kind === "youtube" ||
@@ -80,7 +85,7 @@ function FeaturedMedia({
           loop
           playsInline
           preload="metadata"
-          poster={project.coverImage}
+          poster={videoThumbnail}
           aria-hidden="true"
           className="pointer-events-none h-full w-full object-cover"
         />
@@ -98,7 +103,7 @@ function FeaturedMedia({
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={project.coverImage}
+          src={videoThumbnail}
           alt={project.title}
           className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
           loading="lazy"
@@ -109,7 +114,7 @@ function FeaturedMedia({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F0E0F]/70 via-[#0F0E0F]/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
-      {project.videoUrl && (
+      {videoUrl && (
         <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#0F0E0F]/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
           <Play className="h-3 w-3 fill-current text-[#E8272A]" />
           Watch

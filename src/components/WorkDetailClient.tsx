@@ -10,8 +10,9 @@ import {
   X,
   Calendar,
   Sparkles,
+  Play,
 } from "lucide-react";
-import { Project } from "@/types/project";
+import { Project, ProjectVideo } from "@/types/project";
 import { parseVideoUrl } from "@/lib/video";
 import { buildWhatsAppUrl } from "@/lib/brand";
 import { useGlobal } from "./GlobalContext";
@@ -95,6 +96,99 @@ function AnimatedResultValue({
   );
 }
 
+function AdditionalProjectVideo({
+  video,
+  index,
+  projectTitle,
+  fallbackThumbnail,
+}: {
+  video: ProjectVideo;
+  index: number;
+  projectTitle: string;
+  fallbackThumbnail: string;
+}) {
+  const [playing, setPlaying] = useState(false);
+  const parsed = parseVideoUrl(video.url);
+  const aspectClass =
+    video.aspectRatio === "9:16"
+      ? "aspect-[9/16] max-h-[560px]"
+      : video.aspectRatio === "1:1"
+        ? "aspect-square"
+        : "aspect-video";
+  const thumbnail = video.thumbnail || fallbackThumbnail;
+  const iframeUrl = parsed?.embedUrl
+    ? `${parsed.embedUrl}${parsed.embedUrl.includes("?") ? "&" : "?"}autoplay=1`
+    : null;
+
+  return (
+    <article className="overflow-hidden rounded-2xl border border-white/15 bg-[#0F0E0F]">
+      <div className={`relative bg-black ${aspectClass}`}>
+        {playing && parsed?.kind === "direct" && parsed.embedUrl ? (
+          <video
+            src={parsed.embedUrl}
+            controls
+            autoPlay
+            playsInline
+            poster={thumbnail}
+            className="h-full w-full object-contain"
+          />
+        ) : playing && iframeUrl ? (
+          <iframe
+            src={iframeUrl}
+            title={video.title || `${projectTitle} video ${index + 1}`}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="h-full w-full"
+          />
+        ) : parsed?.embedUrl ? (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label={`Play ${video.title || `video ${index + 1}`}`}
+            className="group relative h-full w-full"
+          >
+            {thumbnail ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={thumbnail} alt="" className="h-full w-full object-cover" />
+            ) : (
+              <div className="h-full w-full bg-gradient-to-br from-[#5A1013] to-[#191819]" />
+            )}
+            <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/45">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E8272A] text-white">
+                <Play className="ml-1 h-5 w-5 fill-current" />
+              </span>
+            </span>
+          </button>
+        ) : (
+          <a
+            href={parsed?.originalUrl || video.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative flex h-full w-full items-center justify-center"
+          >
+            {thumbnail && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={thumbnail} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
+            )}
+            <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#E8272A] text-white">
+              <ExternalLink className="h-5 w-5" />
+            </span>
+          </a>
+        )}
+      </div>
+      <div className="p-4">
+        <h3 className="font-display text-xl text-white">
+          {video.title || `Video ${index + 1}`}
+        </h3>
+        <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-[#929292]">
+          {video.platform} · {video.aspectRatio}
+          {video.duration ? ` · ${video.duration}` : ""}
+        </p>
+      </div>
+    </article>
+  );
+}
+
 export function WorkDetailClient({
   project,
   prevProject,
@@ -102,7 +196,20 @@ export function WorkDetailClient({
 }: WorkDetailClientProps) {
   const { navigateWithTransition, reducedMotion } = useGlobal();
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
-  const video = parseVideoUrl(project.videoUrl);
+  const projectVideos: ProjectVideo[] =
+    project.videos?.length
+      ? project.videos
+      : project.videoUrl
+        ? [{
+            title: "Featured video",
+            url: project.videoUrl,
+            platform: "Auto",
+            aspectRatio: "16:9",
+            duration: "",
+            thumbnail: "",
+          }]
+        : [];
+  const primaryVideo = projectVideos[0];
   const galleryItems =
     project.gallery && project.gallery.length > 0
       ? project.gallery
@@ -149,24 +256,19 @@ export function WorkDetailClient({
         </header>
 
         {/* Hero Media */}
-        <div className="mt-12 overflow-hidden rounded-3xl border border-white/15 bg-[#0F0E0F] shadow-[0_30px_80px_rgba(90,16,19,0.35)]">
-          {video?.kind === "direct" && video.embedUrl ? (
-            <video
-              src={video.embedUrl}
-              controls
-              playsInline
-              poster={project.coverImage}
-              className="aspect-video w-full object-cover"
+        {primaryVideo ? (
+          <div className={`mt-12 ${
+            primaryVideo.aspectRatio === "9:16" ? "mx-auto max-w-md" : ""
+          }`}>
+            <AdditionalProjectVideo
+              video={primaryVideo}
+              index={1}
+              projectTitle={project.title}
+              fallbackThumbnail={project.coverImage}
             />
-          ) : video?.embedUrl ? (
-            <iframe
-              src={video.embedUrl}
-              title={project.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              className="aspect-video w-full"
-            />
-          ) : (
+          </div>
+        ) : (
+          <div className="mt-12 overflow-hidden rounded-3xl border border-white/15 bg-[#0F0E0F] shadow-[0_30px_80px_rgba(90,16,19,0.35)]">
             <button
               type="button"
               onClick={() => setLightboxImg(project.coverImage)}
@@ -180,21 +282,24 @@ export function WorkDetailClient({
                 className="aspect-video w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
               />
             </button>
-          )}
-        </div>
-
-        {video?.kind === "external" && (
-          <div className="mt-4">
-            <a
-              href={video.originalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#E8272A]/50 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white hover:bg-[#E8272A]"
-            >
-              Watch Video Link
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
           </div>
+        )}
+
+        {projectVideos.length > 1 && (
+          <section className="mt-12">
+            <h2 className="font-display text-3xl text-white">More Films</h2>
+            <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {projectVideos.slice(1).map((item, index) => (
+                <AdditionalProjectVideo
+                  key={`${item.url}-${index}`}
+                  video={item}
+                  index={index + 2}
+                  projectTitle={project.title}
+                  fallbackThumbnail={project.coverImage}
+                />
+              ))}
+            </div>
+          </section>
         )}
 
         {/* Meta + Description + Results */}
@@ -269,6 +374,24 @@ export function WorkDetailClient({
             </a>
           </aside>
         </div>
+
+        {project.testimonial?.quote && (
+          <blockquote className="mt-14 rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-9">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#E8272A]">
+              Client words
+            </p>
+            <p className="mt-4 max-w-4xl font-display text-2xl leading-relaxed text-white sm:text-3xl">
+              &ldquo;{project.testimonial.quote}&rdquo;
+            </p>
+            {(project.testimonial.author || project.testimonial.role) && (
+              <footer className="mt-5 text-xs uppercase tracking-[0.18em] text-[#929292]">
+                {[project.testimonial.author, project.testimonial.role]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </footer>
+            )}
+          </blockquote>
+        )}
 
         {/* Multi-image Gallery */}
         {project.gallery.length > 0 && (

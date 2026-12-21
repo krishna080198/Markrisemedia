@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
-import { getAllProjects } from "@/lib/projects";
+import { getPublishedProjects } from "@/lib/projects";
+
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = new URL(
@@ -14,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  const projects = await getAllProjects();
+  const projects = await getPublishedProjects();
   const projectRoutes = projects.map((p) => ({
     url: `${baseUrl}/work/${p.slug}`,
     lastModified: new Date(p.date || Date.now()),
