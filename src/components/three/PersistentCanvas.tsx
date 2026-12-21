@@ -2,8 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { EffectComposer, Bloom, ChromaticAberration, Noise } from "@react-three/postprocessing";
-import { BlendFunction } from "postprocessing";
+import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { useGlobal } from "@/components/GlobalContext";
 import { ArcTunnelScene } from "./ArcTunnel";
@@ -84,11 +83,11 @@ export function PersistentCanvas() {
       className="pointer-events-none fixed inset-0 z-0 bg-[#0F0E0F]"
     >
       <Canvas
-        dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+        dpr={[1, 1.25]}
         camera={{ fov: 50, position: [0, 0, 9.2], near: 0.1, far: 120 }}
         frameloop={tabVisible ? "always" : "never"}
         gl={{
-          antialias: !isMobile,
+          antialias: false,
           powerPreference: "high-performance",
           alpha: false,
           toneMapping: THREE.ACESFilmicToneMapping,
@@ -106,13 +105,6 @@ export function PersistentCanvas() {
               intensity={0.55}
               radius={0.62}
             />
-            <ChromaticAberration
-              blendFunction={BlendFunction.NORMAL}
-              offset={new THREE.Vector2(0.0012, 0.0008)}
-              radialModulation
-              modulationOffset={0.3}
-            />
-            <Noise opacity={0.035} />
           </EffectComposer>
         )}
       </Canvas>
