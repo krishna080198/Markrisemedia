@@ -60,7 +60,11 @@ export async function POST(request: NextRequest) {
       coverImage,
       gallery: Array.isArray(body.gallery) ? body.gallery.map(String) : [],
       videoUrl: body.videoUrl ? String(body.videoUrl) : "",
-      videos: normalizeProjectVideos(body.videos, String(body.videoUrl ?? "")),
+      videos: normalizeProjectVideos(
+        body.videos,
+        String(body.videoUrl ?? ""),
+        category === "Reel/Edit" ? "9:16" : "16:9"
+      ),
       results: Array.isArray(body.results) ? body.results : [],
       tags: Array.isArray(body.tags) ? body.tags.map(String) : [],
       date: body.date ? String(body.date) : new Date().toISOString().slice(0, 10),

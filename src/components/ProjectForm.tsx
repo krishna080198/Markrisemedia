@@ -84,7 +84,7 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
             title: "Featured video",
             url: initial.videoUrl,
             platform: "Auto",
-            aspectRatio: "16:9",
+            aspectRatio: initial?.category === "Reel/Edit" ? "9:16" : "16:9",
             duration: "",
             thumbnail: "",
           }]
@@ -585,7 +585,7 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
                   title: "",
                   url: "",
                   platform: "Auto",
-                  aspectRatio: "16:9",
+                  aspectRatio: category === "Reel/Edit" ? "9:16" : "16:9",
                   duration: "",
                   thumbnail: "",
                 },
@@ -736,7 +736,8 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
                     Upload Video File
                   </button>
                   <span className="text-xs text-[#929292]">
-                    Hosted links are recommended for Vercel deployments.
+                    For reliable homepage autoplay, use a public MP4/WebM, YouTube, or Vimeo link.
+                    Instagram and Drive embeds may need a tap depending on browser policies.
                   </span>
                 </div>
               </div>
@@ -926,7 +927,7 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
             onChange={(e) => setFeatured(e.target.checked)}
             className="h-4 w-4 accent-[#E8272A]"
           />
-          Featured on Home 3D Gallery
+          Featured on Home (top 3 per category)
         </label>
         <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[#929292]">
           <input

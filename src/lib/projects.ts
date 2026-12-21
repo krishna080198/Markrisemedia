@@ -22,7 +22,8 @@ function slugify(input: string): string {
 
 export function normalizeProjectVideos(
   value: unknown,
-  legacyVideoUrl = ""
+  legacyVideoUrl = "",
+  legacyAspectRatio: VideoAspectRatio = "16:9"
 ): ProjectVideo[] {
   const mapped = Array.isArray(value)
     ? value.flatMap((item) => {
@@ -62,7 +63,7 @@ export function normalizeProjectVideos(
       title: "Featured video",
       url: legacyVideoUrl,
       platform: "Auto",
-      aspectRatio: "16:9",
+      aspectRatio: legacyAspectRatio,
       duration: "",
       thumbnail: "",
     },
@@ -71,7 +72,11 @@ export function normalizeProjectVideos(
 
 function mapSupabaseRow(row: Record<string, unknown>): Project {
   const videoUrl = row.video_url ? String(row.video_url) : "";
-  const videos = normalizeProjectVideos(row.videos, videoUrl);
+  const videos = normalizeProjectVideos(
+    row.videos,
+    videoUrl,
+    row.category === "Reel/Edit" ? "9:16" : "16:9"
+  );
   const testimonialQuote = String(row.testimonial_quote ?? "");
   return {
     id: String(row.id),
@@ -212,7 +217,11 @@ export async function createProject(
     coverImage: input.coverImage.trim(),
     gallery: Array.isArray(input.gallery) ? input.gallery.filter(Boolean) : [],
     videoUrl: input.videoUrl?.trim() || input.videos?.[0]?.url || "",
-    videos: normalizeProjectVideos(input.videos, input.videoUrl ?? ""),
+    videos: normalizeProjectVideos(
+      input.videos,
+      input.videoUrl ?? "",
+      input.category === "Reel/Edit" ? "9:16" : "16:9"
+    ),
     results: Array.isArray(input.results)
       ? input.results.filter((r) => r.label.trim() && r.value.trim())
       : [],
@@ -270,7 +279,12 @@ export async function updateProject(
     slug: updatedSlug || existing.slug,
     videos: Array.isArray(patch.videos)
       ? normalizeProjectVideos(patch.videos)
-      : existing.videos ?? normalizeProjectVideos([], existing.videoUrl ?? ""),
+      : existing.videos ??
+        normalizeProjectVideos(
+          [],
+          existing.videoUrl ?? "",
+          existing.category === "Reel/Edit" ? "9:16" : "16:9"
+        ),
     videoUrl:
       patch.videoUrl !== undefined
         ? patch.videoUrl.trim()

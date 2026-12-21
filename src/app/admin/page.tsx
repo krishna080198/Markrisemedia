@@ -361,7 +361,7 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={() => handleToggleFeatured(project)}
-                    title="Toggle Featured"
+                    title="Toggle Featured (top 3 per category appear on home)"
                     className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
                       project.featured
                         ? "border-[#E8272A] bg-[#E8272A]/20 text-[#E8272A]"

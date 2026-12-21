@@ -261,7 +261,7 @@ export function HomeClient({ featuredProjects }: HomeClientProps) {
               Featured Work
             </p>
             <SplitReveal
-              text="DRAG THROUGH THE ARCHIVE"
+              text="CAMPAIGNS. CONTENT. DESIGN."
               as="h2"
               className="font-display text-section mt-2 text-white"
             />

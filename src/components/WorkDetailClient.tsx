@@ -204,7 +204,7 @@ export function WorkDetailClient({
             title: "Featured video",
             url: project.videoUrl,
             platform: "Auto",
-            aspectRatio: "16:9",
+            aspectRatio: project.category === "Reel/Edit" ? "9:16" : "16:9",
             duration: "",
             thumbnail: "",
           }]
