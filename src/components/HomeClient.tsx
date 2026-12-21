@@ -86,7 +86,7 @@ export function HomeClient({ featuredProjects }: HomeClientProps) {
           >
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#E8272A]" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-white/90">
-              Performance Marketing &amp; Media
+              Performance Marketing &amp; Media Agency
             </span>
           </motion.div>
 
