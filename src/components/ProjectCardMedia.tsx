@@ -38,8 +38,9 @@ export function ProjectCardMedia({
     if (reducedMotion || !canEmbed || !element) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setIsVisible(entry.isIntersecting),
-      { rootMargin: "80px", threshold: 0.1 }
+      ([entry]) =>
+        setIsVisible(entry.isIntersecting && entry.intersectionRatio >= 0.5),
+      { threshold: 0.5 }
     );
     observer.observe(element);
     return () => observer.disconnect();
@@ -60,7 +61,10 @@ export function ProjectCardMedia({
     if (video.kind === "youtube") {
       embedUrl.searchParams.set("controls", "0");
       embedUrl.searchParams.set("loop", "1");
-      embedUrl.searchParams.set("playlist", embedUrl.pathname.split("/").pop() || "");
+      embedUrl.searchParams.set(
+        "playlist",
+        embedUrl.pathname.split("/").pop() || ""
+      );
     } else if (video.kind === "vimeo") {
       embedUrl.searchParams.set("loop", "1");
       embedUrl.searchParams.set("background", "1");
@@ -84,7 +88,7 @@ export function ProjectCardMedia({
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           poster={videoThumbnail}
           aria-hidden="true"
           className="pointer-events-none h-full w-full object-cover"

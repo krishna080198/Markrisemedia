@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ExternalLink,
+  Play,
   X,
   Calendar,
   Sparkles,
@@ -108,6 +109,7 @@ function ProjectVideoPlayer({
   fallbackThumbnail: string;
   frameAspectRatio: ProjectVideo["aspectRatio"];
 }) {
+  const [isPlaying, setIsPlaying] = useState(false);
   const parsed = parseVideoUrl(video.url);
   const thumbnail = video.thumbnail || fallbackThumbnail;
   const aspectClass =
@@ -125,12 +127,12 @@ function ProjectVideoPlayer({
             src={parsed.embedUrl}
             controls
             playsInline
-            preload="metadata"
+            preload="none"
             poster={thumbnail}
             aria-label={video.title || `${projectTitle} video ${index + 1}`}
             className="h-full w-full object-contain"
           />
-        ) : parsed?.embedUrl ? (
+        ) : parsed?.embedUrl && isPlaying ? (
           <iframe
             src={parsed.embedUrl}
             title={video.title || `${projectTitle} video ${index + 1}`}
@@ -139,6 +141,27 @@ function ProjectVideoPlayer({
             loading="lazy"
             className="h-full w-full"
           />
+        ) : parsed?.embedUrl ? (
+          <button
+            type="button"
+            onClick={() => setIsPlaying(true)}
+            aria-label={`Play ${video.title || `${projectTitle} video ${index + 1}`}`}
+            className="group relative flex h-full w-full items-center justify-center"
+          >
+            {thumbnail && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={thumbnail}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover opacity-70"
+              />
+            )}
+            <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#E8272A] text-white transition-transform group-hover:scale-105">
+              <Play className="h-5 w-5 fill-current" />
+            </span>
+          </button>
         ) : (
           <a
             href={parsed?.originalUrl || video.url}
@@ -152,6 +175,8 @@ function ProjectVideoPlayer({
               <img
                 src={thumbnail}
                 alt=""
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover opacity-70"
               />
             )}
@@ -269,6 +294,8 @@ export function WorkDetailClient({
                 src={project.coverImage}
                 alt={project.title}
                 className="aspect-video w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                fetchPriority="high"
+                decoding="async"
               />
             </button>
           </div>
@@ -390,6 +417,8 @@ export function WorkDetailClient({
                     src={img}
                     alt={`${project.title} gallery ${i + 1}`}
                     className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </motion.button>
               ))}

@@ -93,6 +93,8 @@ export function MeetFounderSection({ id = "founder" }: { id?: string }) {
                   src="/founder.jpg"
                   alt="Krishna Chauhan, Founder of Markrise Media"
                   className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                  loading="lazy"
+                  decoding="async"
                 />
 
                 {/* Subtle crimson border glow & bottom fade */}
