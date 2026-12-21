@@ -190,7 +190,6 @@ export function MeetFounderSection({ id = "founder" }: { id?: string }) {
                   "Financial Market Analysis",
                   "Business Growth",
                   "Digital Media Strategy",
-                  "Content Creation",
                   "Brand Building",
                 ].map((tag) => (
                   <span
