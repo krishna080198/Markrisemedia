@@ -10,14 +10,22 @@ export function FilmOverlay() {
   useEffect(() => {
     let raf = 0;
     const update = () => {
-      if (barRef.current) {
-        const p = Math.min(1, Math.max(0, scrollProgressRef.current));
-        barRef.current.style.transform = `scaleX(${p})`;
-      }
-      raf = requestAnimationFrame(update);
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (barRef.current) {
+          const progress = Math.min(1, Math.max(0, scrollProgressRef.current));
+          barRef.current.style.transform = `scaleX(${progress})`;
+        }
+      });
     };
-    raf = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(raf);
+
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener("scroll", update);
+      cancelAnimationFrame(raf);
+    };
   }, [scrollProgressRef]);
 
   return (

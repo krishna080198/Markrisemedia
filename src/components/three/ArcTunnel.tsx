@@ -122,10 +122,12 @@ export function ArcTunnelScene() {
       dt * 3.5
     );
 
-    // Camera journey on Home vs calm subtle backdrop on inner pages
-    const targetZ = isHome
-      ? THREE.MathUtils.lerp(9.2, -32, Math.min(1, scroll * 1.05))
-      : 10.5;
+    // Let every route travel through the shared signal tunnel as it scrolls.
+    const targetZ = THREE.MathUtils.lerp(
+      9.2,
+      isHome ? -32 : -24,
+      Math.min(1, scroll)
+    );
     camera.position.z = THREE.MathUtils.lerp(
       camera.position.z,
       targetZ,
@@ -152,7 +154,7 @@ export function ArcTunnelScene() {
       dt * 4.5
     );
     camera.rotation.z = rollSmooth.current;
-    camera.lookAt(0, 0, isHome ? camera.position.z - 10 : -4);
+    camera.lookAt(0, 0, camera.position.z - 10);
 
     // Hero logo-matching signal arcs breathe & tilt softly
     if (heroArcsRef.current) {

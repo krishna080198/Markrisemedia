@@ -192,9 +192,6 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
                 {group.description}
               </p>
             </div>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#929292]">
-              {group.projects.length} / 3 selected
-            </span>
           </div>
 
           <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">

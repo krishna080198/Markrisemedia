@@ -247,9 +247,9 @@ export function ServiceSceneCanvas({
     <div ref={ref} className="relative h-[300px] w-full sm:h-[380px] lg:h-[440px]">
       {visible && (
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={[1, 1.25]}
           camera={{ position: [0, 0, 5.2], fov: 45 }}
-          gl={{ alpha: true, antialias: true }}
+          gl={{ alpha: true, antialias: false }}
         >
           <MoodObject mood={mood} />
         </Canvas>

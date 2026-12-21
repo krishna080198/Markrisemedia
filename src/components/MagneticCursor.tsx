@@ -27,6 +27,19 @@ export function MagneticCursor() {
     let ringY = -100;
     let raf = 0;
 
+    const animate = () => {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+      }
+      if (Math.abs(mouseX - ringX) > 0.5 || Math.abs(mouseY - ringY) > 0.5) {
+        raf = requestAnimationFrame(animate);
+      } else {
+        raf = 0;
+      }
+    };
+
     const onMove = (e: PointerEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
@@ -48,25 +61,18 @@ export function MagneticCursor() {
       } else {
         setCursorMode("default");
       }
+
+      if (!raf) raf = requestAnimationFrame(animate);
     };
 
     const onLeave = () => {
       mouseX = -120;
       mouseY = -120;
-    };
-
-    const animate = () => {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      }
-      raf = requestAnimationFrame(animate);
+      if (!raf) raf = requestAnimationFrame(animate);
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("mouseleave", onLeave);
-    raf = requestAnimationFrame(animate);
 
     return () => {
       document.body.classList.remove("has-custom-cursor");

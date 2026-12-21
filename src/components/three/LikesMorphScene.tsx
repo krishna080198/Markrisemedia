@@ -188,9 +188,9 @@ export function LikesMorphScene() {
     >
       {visible && (
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={[1, 1.25]}
           camera={{ position: [0, 0, 5.4], fov: 46 }}
-          gl={{ alpha: true, antialias: true }}
+          gl={{ alpha: true, antialias: false }}
         >
           <LiquidSphere hovered={hovered} />
         </Canvas>
