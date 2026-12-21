@@ -111,7 +111,7 @@ function AdditionalProjectVideo({
   const parsed = parseVideoUrl(video.url);
   const aspectClass =
     video.aspectRatio === "9:16"
-      ? "aspect-[9/16] max-h-[560px]"
+      ? "aspect-[9/16]"
       : video.aspectRatio === "1:1"
         ? "aspect-square"
         : "aspect-video";
@@ -122,7 +122,7 @@ function AdditionalProjectVideo({
 
   return (
     <article className="overflow-hidden rounded-2xl border border-white/15 bg-[#0F0E0F]">
-      <div className={`relative bg-black ${aspectClass}`}>
+      <div className={`relative w-full bg-black ${aspectClass}`}>
         {playing && parsed?.kind === "direct" && parsed.embedUrl ? (
           <video
             src={parsed.embedUrl}
@@ -176,14 +176,13 @@ function AdditionalProjectVideo({
           </a>
         )}
       </div>
-      <div className="p-4">
+      <div className="px-3 py-3">
         <h3 className="font-display text-xl text-white">
           {video.title || `Video ${index + 1}`}
         </h3>
-        <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-[#929292]">
-          {video.platform} · {video.aspectRatio}
-          {video.duration ? ` · ${video.duration}` : ""}
-        </p>
+        {video.duration && (
+          <p className="mt-1 text-xs text-[#929292]">Duration: {video.duration}</p>
+        )}
       </div>
     </article>
   );
@@ -258,7 +257,7 @@ export function WorkDetailClient({
         {/* Hero Media */}
         {primaryVideo ? (
           <div className={`mt-12 ${
-            primaryVideo.aspectRatio === "9:16" ? "mx-auto max-w-md" : ""
+            primaryVideo.aspectRatio === "9:16" ? "mx-auto max-w-[315px]" : ""
           }`}>
             <AdditionalProjectVideo
               video={primaryVideo}
@@ -287,7 +286,9 @@ export function WorkDetailClient({
 
         {projectVideos.length > 1 && (
           <section className="mt-12">
-            <h2 className="font-display text-3xl text-white">More Films</h2>
+            <h2 className="font-display text-3xl text-white">
+              More videos from this project
+            </h2>
             <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {projectVideos.slice(1).map((item, index) => (
                 <AdditionalProjectVideo

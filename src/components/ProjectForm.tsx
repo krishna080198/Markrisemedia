@@ -126,6 +126,7 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
 
   const coverInputRef = useRef<HTMLInputElement>(null);
   const galleryInputRef = useRef<HTMLInputElement>(null);
+  const bulkVideoInputRef = useRef<HTMLInputElement>(null);
   const videoInputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const thumbnailInputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -197,6 +198,36 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
             videoIndex === index ? { ...video, url } : video
           )
         );
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Video upload failed.");
+    } finally {
+      setUploading(null);
+    }
+  };
+
+  const handleMultipleVideoFiles = async (files: FileList | null) => {
+    if (!files?.length) return;
+    setError("");
+    setUploading("video");
+    try {
+      for (const file of Array.from(files)) {
+        const url = await uploadFile(file);
+        if (!url) continue;
+        const extensionIndex = file.name.lastIndexOf(".");
+        const videoTitle =
+          extensionIndex > 0 ? file.name.slice(0, extensionIndex) : file.name;
+        setVideos((prev) => [
+          ...prev,
+          {
+            title: videoTitle,
+            url,
+            platform: "Direct file",
+            aspectRatio: category === "Reel/Edit" ? "9:16" : "16:9",
+            duration: "",
+            thumbnail: "",
+          },
+        ]);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Video upload failed.");
@@ -578,26 +609,52 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
               Add multiple reels or long-form cuts, each with its own details.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() =>
-              setVideos((prev) => [
-                ...prev,
-                {
-                  title: "",
-                  url: "",
-                  platform: "Auto",
-                  aspectRatio: category === "Reel/Edit" ? "9:16" : "16:9",
-                  duration: "",
-                  thumbnail: "",
-                },
-              ])
-            }
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white hover:border-[#E8272A]"
-          >
-            <Plus className="h-3.5 w-3.5 text-[#E8272A]" />
-            Add Video
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <input
+              ref={bulkVideoInputRef}
+              type="file"
+              accept="video/mp4,video/webm,video/quicktime"
+              multiple
+              className="hidden"
+              onChange={(e) => {
+                handleMultipleVideoFiles(e.target.files);
+                e.target.value = "";
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => bulkVideoInputRef.current?.click()}
+              disabled={uploading !== null}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white hover:border-[#E8272A] disabled:opacity-60"
+            >
+              {uploading === "video" ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E8272A]" />
+              ) : (
+                <Upload className="h-3.5 w-3.5 text-[#E8272A]" />
+              )}
+              Upload Multiple Videos
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setVideos((prev) => [
+                  ...prev,
+                  {
+                    title: "",
+                    url: "",
+                    platform: "Auto",
+                    aspectRatio: category === "Reel/Edit" ? "9:16" : "16:9",
+                    duration: "",
+                    thumbnail: "",
+                  },
+                ])
+              }
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white hover:border-[#E8272A]"
+            >
+              <Plus className="h-3.5 w-3.5 text-[#E8272A]" />
+              Add Video Link
+            </button>
+          </div>
         </div>
 
         {videos.length === 0 && (
@@ -1135,10 +1192,11 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
                           <p className="text-sm font-semibold text-white">
                             {video.title || `Video ${index + 1}`}
                           </p>
-                          <p className="mt-1 text-[10px] uppercase tracking-wider text-[#929292]">
-                            {video.platform} · {video.aspectRatio}
-                            {video.duration ? ` · ${video.duration}` : ""}
-                          </p>
+                          {video.duration && (
+                            <p className="mt-1 text-xs text-[#929292]">
+                              Duration: {video.duration}
+                            </p>
+                          )}
                         </div>
                       </div>
                     ))}
