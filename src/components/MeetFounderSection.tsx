@@ -138,8 +138,7 @@ export function MeetFounderSection({ id = "founder" }: { id?: string }) {
                 className="font-display text-section mt-2 text-white"
               />
               <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#929292]">
-                Founder @Markrise · Building Brands Through Performance Marketing,
-                Performance Ads &amp; Media
+                Founder of Markrise · Building Brands Through Performance Marketing, Ads &amp; Media
               </p>
 
               <blockquote className="mt-5 border-l-2 border-[#E8272A] pl-4 text-base font-light italic text-white/95 sm:text-lg">
@@ -150,7 +149,7 @@ export function MeetFounderSection({ id = "founder" }: { id?: string }) {
 
               <p className="mt-4 max-w-2xl text-sm font-light leading-relaxed text-[#929292] sm:text-base">
                 Most brands treat marketing like gambling—boosting posts,
-                running blind campaigns, and praying for sales. Krishna built{" "}
+                running blind campaigns, and praying for sales. We built{" "}
                 <strong className="font-semibold text-white">Markrise Media</strong>{" "}
                 to replace vanity metrics and empty hype with honest testing,
                 clear numbers, and sustainable growth: short-form reels that
@@ -186,10 +185,13 @@ export function MeetFounderSection({ id = "founder" }: { id?: string }) {
               {/* Action Chips */}
               <div className="mt-5 flex flex-wrap gap-2">
                 {[
-                  "Digital Marketing",
+                  "Performance Marketing",
                   "Performance Ads",
                   "Financial Market Analysis",
                   "Business Growth",
+                  "Digital Media Strategy",
+                  "Content Creation",
+                  "Brand Building",
                 ].map((tag) => (
                   <span
                     key={tag}

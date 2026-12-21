@@ -65,9 +65,10 @@ export function AboutClient() {
               Our Brand Identity
             </p>
             <p className="mt-2 text-sm font-light leading-relaxed text-[#929292]">
-              Built strictly in red, black, and white. Our logo&apos;s concentric
-              signal arcs stand for a message travelling outward and a brand
-              rising above the noise.
+              Our red, black, and white identity reflects how we work: bold,
+              clear, and focused on results. The concentric arcs represent our
+              aim—to carry your message beyond the noise, connect with the right
+              people, and turn attention into meaningful enquiries.
             </p>
           </div>
         </div>
