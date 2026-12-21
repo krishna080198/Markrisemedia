@@ -1,10 +1,10 @@
 
 import type { Metadata, Viewport } from "next";
 import { Anton, Poppins } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { BRAND } from "@/lib/brand";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
 const anton = Anton({
