@@ -338,6 +338,7 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
             type="file"
             accept="image/*"
             className="hidden"
+            onClick={(e) => e.stopPropagation()}
             onChange={(e) => {
               handleCoverFiles(e.target.files);
               e.target.value = "";
@@ -400,6 +401,7 @@ export function ProjectForm({ initial, onSave, onCancel }: ProjectFormProps) {
             accept="image/*"
             multiple
             className="hidden"
+            onClick={(e) => e.stopPropagation()}
             onChange={(e) => {
               handleGalleryFiles(e.target.files);
               e.target.value = "";
