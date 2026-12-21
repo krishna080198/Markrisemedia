@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   CATEGORY_FILTER_LABELS,
   Project,
@@ -10,6 +10,7 @@ import {
 } from "@/types/project";
 import { SplitReveal } from "./SplitReveal";
 import { useGlobal } from "./GlobalContext";
+import { ProjectCardMedia } from "./ProjectCardMedia";
 
 const FILTERS: ("All" | ProjectCategory)[] = [
   "All",
@@ -99,25 +100,11 @@ export function WorkClient({ projects }: { projects: Project[] }) {
                   }}
                   className="block h-full"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F0E0F]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={project.coverImage}
-                      alt={project.title}
-                      className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F0E0F]/70 via-[#0F0E0F]/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                    />
-                    {(project.videos?.some((video) => video.url.trim()) ||
-                      project.videoUrl) && (
-                      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#0F0E0F]/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-                        <Play className="h-3 w-3 fill-current text-[#E8272A]" />
-                        Watch
-                      </span>
-                    )}
-                  </div>
+                  <ProjectCardMedia
+                    project={project}
+                    reducedMotion={reducedMotion}
+                    layout="work"
+                  />
                   <div className="p-6">
                     <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em]">
                       <span className="text-[#E8272A]">{project.category}</span>
