@@ -196,7 +196,7 @@ export function WorkDetailClient({
         </div>
 
         {/* Multi-image Gallery */}
-        {galleryItems.length > 1 && (
+        {project.gallery.length > 0 && (
           <section className="mt-16">
             <h2 className="font-display text-3xl text-white">Gallery</h2>
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
