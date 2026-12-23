@@ -1,28 +1,62 @@
+
 import type { MetadataRoute } from "next";
 import { getPublishedProjects } from "@/lib/projects";
 
 export const dynamic = "force-dynamic";
 
+const BASE_URL = "https://markrisemedia.vercel.app";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://markrisemedia.vercel.app"
-  ).origin;
-  const staticRoutes = ["", "/services", "/work", "/about", "/contact"].map(
-    (route) => ({
-      url: `${baseUrl}${route}`,
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: BASE_URL,
       lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: route === "" ? 1 : 0.8,
-    })
-  );
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${BASE_URL}/services`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/work`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/about`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/contact`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+  ];
 
-  const projects = await getPublishedProjects();
-  const projectRoutes = projects.map((p) => ({
-    url: `${baseUrl}/work/${p.slug}`,
-    lastModified: new Date(p.date || Date.now()),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
+  try {
+    const projects = await getPublishedProjects();
 
-  return [...staticRoutes, ...projectRoutes];
+    const projectRoutes: MetadataRoute.Sitemap = projects
+      .filter((project) => project.slug)
+      .map((project) => ({
+        url: `${BASE_URL}/work/${project.slug}`,
+        lastModified: project.date
+          ? new Date(project.date)
+          : new Date(),
+        changeFrequency: "monthly",
+        priority: 0.7,
+      }));
+
+    return [...staticRoutes, ...projectRoutes];
+  } catch (error) {
+    console.error("Sitemap project fetch failed:", error);
+    return staticRoutes;
+  }
 }
