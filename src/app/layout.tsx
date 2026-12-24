@@ -32,12 +32,14 @@ export const metadata: Metadata = {
     default: "Markrise Media — Mark Your Presence. Rise Above the Noise.",
     template: "%s | Markrise Media",
   },
+  applicationName: BRAND.name,
   description: BRAND.description,
   icons: {
     icon: [
-      { url: "/icon.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
       { url: "/favicon.ico", type: "image/x-icon", sizes: "48x48" },
     ],
+    shortcut: "/favicon.ico",
     apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
   keywords: [
@@ -95,6 +97,13 @@ export default function RootLayout({
     areaServed: ["Noida", "Delhi", "Delhi NCR"],
     sameAs: [`https://wa.me/${BRAND.whatsappNumber}`],
   };
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: BRAND.name,
+    alternateName: BRAND.shortName,
+    url: `${siteUrl}/`,
+  };
 
   return (
     <html lang="en" className={`${anton.variable} ${poppins.variable}`}>
@@ -103,6 +112,12 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd),
           }}
         />
         <AppShell>{children}</AppShell>
