@@ -33,6 +33,13 @@ export const metadata: Metadata = {
     template: "%s | Markrise Media",
   },
   description: BRAND.description,
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "48x48" },
+    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
+  },
   keywords: [
     "Markrise Media",
     "digital marketing agency Noida",

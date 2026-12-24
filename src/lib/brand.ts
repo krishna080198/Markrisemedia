@@ -3,7 +3,7 @@ export const BRAND = {
   shortName: "Markrise",
   tagline: "Mark Your Presence. Rise Above the Noise.",
   description:
-    "Performance marketing and media creation agency Based in Delh NCR turning attention into real enquiries through performance ads, cinematic reels, and unmistakable design.",
+    "Performance marketing and media creation agency based in Delhi NCR, turning attention into real enquiries through performance ads, cinematic reels, and unmistakable design.",
   phoneDisplay: "+91 79833 84797",
   phoneHref: "tel:+917983384797",
   whatsappNumber: "917983384797",
